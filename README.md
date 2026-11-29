@@ -2,7 +2,7 @@
 
 Educational virtual stock trading, market intelligence, portfolio analytics and financial learning. No real financial transactions.
 
-This is the shared starting repository for three developers. It is not a completed implementation of the master project specification.
+The shared infrastructure and Person 1's trading module are implemented. Persons 2 and 3 still own the news/sentiment and analytics/learning modules; their pages and routers are not present or falsely advertised as working.
 
 ## Read before starting
 
@@ -22,14 +22,14 @@ The previous stocks/trading/portfolio division is superseded by this ownership m
 
 ## Repository layout
 
-- `frontend/src/`: existing React/Vite frontend; shared entry points, API client and components belong to Person 1.
-- `frontend/src/trading/`: Person 1's future module pages; existing trading-related pages remain in `frontend/src/pages/` until Person 1 migrates them.
+- `frontend/src/`: React/Vite with TypeScript; shared entry points, API client and components belong to Person 1.
+- `frontend/src/trading/`: dashboard, Stocks, Trade and Portfolio pages, a small shared display helper, and trading styling.
 - `frontend/src/intelligence/`: Person 2's module directory.
 - `frontend/src/analytics/`: Person 3's module directory.
 - `backend/app/`: the one FastAPI application, shared database setup and models.
 - `backend/app/routers/`, `services/`, `schemas/`: existing backend organization; module ownership is defined in the contract.
 - `backend/tests/`: existing backend tests and shared fixtures.
-- `data/`: reserved for documented, clearly labelled demonstration fixtures. No stock-history or news dataset is included yet.
+- `data/stocks.json` and `data/prices.json`: clearly labelled USD/NASDAQ sample catalogue and artificial daily price observations.
 - `docs/`: shared setup, ownership and API agreements.
 
 Keep the existing `backend/app/` layout rather than creating a second application or duplicate flat backend files. Exact path mappings are in the contract.
@@ -37,17 +37,24 @@ Keep the existing `backend/app/` layout rather than creating a second applicatio
 ## What currently runs
 
 - FastAPI with SQLAlchemy, Pydantic, SQLite, a shared session dependency and a single demo user.
-- Database initialization with a starting cash balance of `10000`; restarts preserve existing balances.
-- `GET /api/health`, fixed sample quotes for eight US tickers, and `GET /api/portfolio`.
-- React navigation for `/stocks`, `/trade` and `/portfolio`. These pages are placeholders, not completed trading features.
+- Database initialization with a starting cash balance of `10000` USD; restarts preserve balances and existing stock prices.
+- Stock browsing/search, source-labelled quotes and historical price charts.
+- Virtual market buys/sells, weighted average cost, exact remaining cost basis, realised/unrealised P&L, and transaction history.
+- Basic limit orders with cash/share reservations, favourable-price fills, cancellation and persistent order history.
+- Watchlists, account dashboard and recorded portfolio-performance charts.
+- React routes `/dashboard`, `/stocks`, `/trade?ticker=AAPL` and `/portfolio`, strict TypeScript, Tailwind CSS 4, Recharts and one shared Axios client.
 
-Current quotes are fixed sample values, not live or historical observations. `MARKET_MODE=live` is not implemented and returns a service-unavailable error. No API key is needed for the current sample mode.
+Default `MARKET_MODE=mock` requires no API keys. Quotes start from sample data; **Advance demo market & check limits** explicitly moves simulated prices. Limits are checked on placement and manual processing, not by a background scheduler. Optional Finnhub quotes are labelled delayed; provider failures display stored prices but disable execution rather than trading on a silent fallback.
 
-## What is deliberately not changed in this shared preparation
+## Implementation status
 
-Application code, existing tests, models, dependency manifests, lockfiles and environment examples are preserved. The current frontend is JavaScript/JSX with plain CSS; TypeScript, Tailwind and Recharts setup remains Person 1's next shared-infrastructure task. Existing backend fields such as `symbol` and `avg_cost` have not yet been migrated to the master prompt's `ticker` and `average_price` contract.
+Person 1's implementation is a local educational simulator: no authentication, real money, broker orders, fees, short selling, partial fills or currency conversion. Stock and wallet currencies must match. Unit average prices are rounded to four decimals; exact remaining cost basis is stored separately so repeated purchases/partial sales do not invent or lose P&L through rounding.
 
-Person 1 must implement and validate the shared schema/API alignment, and Persons 2 and 3 must confirm their dependencies before building against it. Target APIs in `docs/API.md` are not claims of working endpoints.
+`backend/app/database_setup.py` initializes new databases and upgrades the known original starter schema without resetting existing balances, holdings or trades. Quote metadata/cost-basis columns are added to older aligned databases. Missing sample history is seeded separately from account performance: the account chart records actual observations, not invented returns before shares were owned.
+
+The dashboard and all trading flows work without the other modules. The footer marks their pending integration without broken links or fake pages. [API.md](docs/API.md) publishes the implemented interfaces and preserves the teammates' target contracts; [CONTRACT.md](docs/CONTRACT.md) lists exact models/ownership and integration paths.
+
+Run `python -m pytest` in `backend/` with its virtual environment active, and `npm run build` in `frontend/`. [SETUP.md](docs/SETUP.md) includes a complete browser walkthrough and optional provider configuration.
 
 ## Run locally
 

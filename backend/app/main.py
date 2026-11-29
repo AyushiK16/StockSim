@@ -4,28 +4,20 @@ from typing import Annotated
 from fastapi import Depends, FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
-from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.config import settings
-from app.db import Base, SessionLocal, engine
+from app.database_setup import initialize_database
+from app.db import engine
 from app.deps import get_current_user, get_db
 from app.errors import AppError
-from app.models import Portfolio, User
+from app.models import User
 from app.routers import portfolio, stocks, trading
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    Base.metadata.create_all(bind=engine)
-    with SessionLocal() as db:
-        if db.get(User, 1) is None:
-            db.add(User(id=1, email="demo@stocksim.local"))
-            db.flush()
-        portfolio_exists = db.scalar(select(Portfolio.id).where(Portfolio.user_id == 1))
-        if portfolio_exists is None:
-            db.add(Portfolio(user_id=1, cash_balance=settings.STARTING_BALANCE))
-        db.commit()
+    initialize_database(engine)
     yield
 
 

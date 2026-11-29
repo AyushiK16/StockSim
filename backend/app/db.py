@@ -1,10 +1,18 @@
+import sqlite3
 from datetime import datetime, timezone
 
-from sqlalchemy import DateTime, create_engine
+from sqlalchemy import DateTime, create_engine, event
+from sqlalchemy.engine import Engine
 from sqlalchemy.orm import DeclarativeBase, sessionmaker
 from sqlalchemy.types import TypeDecorator
 
 from app.config import settings
+
+
+@event.listens_for(Engine, "connect")
+def enable_sqlite_foreign_keys(connection, _):
+    if isinstance(connection, sqlite3.Connection):
+        connection.execute("PRAGMA foreign_keys=ON")
 
 
 class UTCDateTime(TypeDecorator[datetime]):
@@ -34,7 +42,7 @@ class Base(DeclarativeBase):
 
 engine = create_engine(
     settings.DATABASE_URL,
-    connect_args={"check_same_thread": False}
+    connect_args={"check_same_thread": False, "timeout": 60}
     if settings.DATABASE_URL.startswith("sqlite")
     else {},
 )
