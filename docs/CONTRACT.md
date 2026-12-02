@@ -6,7 +6,7 @@ Use the StockSim master prompt for product requirements and this document for re
 
 One repository, one React application, one FastAPI application, one SQLite database. No real trading, separate module applications, separate databases, microservices or Docker.
 
-Person 1's shared infrastructure and trading module are implemented: TypeScript/Tailwind/Recharts frontend, one Axios client, decimal-safe market/limit orders, portfolio/history/watchlists and labelled sample/provider quotes. Persons 2 and 3's module pages and routers are not present yet and are not imported or replaced with fake implementations.
+Person 1's shared infrastructure/trading and Person 3's analytics/learning modules are integrated: TypeScript/Tailwind/Recharts frontend, one Axios client, decimal-safe market/limit orders, portfolio/history/watchlists, labelled sample/provider quotes, risk/scenario analysis and persistent learning. Person 2's intelligence pages/router remain pending integration; no fake pages replace them.
 
 ## Master-prompt path mapping
 
@@ -52,8 +52,8 @@ Person 1 coordinates shared contract changes and integration, not implementation
 
 ### Person 3: analytics and learning
 
-- `frontend/src/analytics/`, including future `RiskDashboard.tsx`, `LearningHub.tsx` and module styling.
-- Future `backend/app/routers/analytics.py` and `learning.py`.
+- `frontend/src/analytics/`, including implemented `RiskDashboard.tsx`, `LearningHub.tsx`, response types and module styling.
+- Implemented `backend/app/routers/analytics.py` and `learning.py`.
 - If necessary, matching analytics/learning services, schemas and module tests.
 - Lesson and quiz content kept with the learning module; shared model additions require Person 1's coordination.
 
@@ -84,6 +84,8 @@ Implemented shared models in `app.models`:
 | Watchlist | `id`, `user_id`, `stock_id`, `created_at` |
 | Order | `id`, `portfolio_id`, `stock_id`, `transaction_type`, `order_type`, `quantity`, `limit_price`, `status`, `filled_price`, `transaction_id`, `created_at`, `filled_at` |
 | PortfolioSnapshot | `id`, `portfolio_id`, `timestamp`, `cash_balance`, `holdings_value`, `total_value`, `data_sources` |
+| LearningProgress | `id`, `user_id`, `lesson_id`, `completed`, `completed_at`; unique per user/lesson |
+| QuizAttempt | `id`, `user_id`, `lesson_id`, `score`, `total_questions`, `submitted_at` |
 
 Join holdings, transactions and snapshots to `Stock` through `stock_id` to obtain ticker/company/sector metadata. Holdings are unique per portfolio/stock; watchlist entries are unique per user/stock. SQLite foreign keys are enabled. Money uses Decimal/`Numeric(14,4)` with four-decimal rounding; timestamps round-trip in UTC. `Holding.cost_basis` preserves actual remaining purchase cost independently of rounded `average_price`; use it or the portfolio API's `invested_value` for financial calculations. Legacy costs are backfilled from the only stored quantity/average information available.
 
@@ -93,7 +95,7 @@ The demo wallet and supplied NASDAQ stocks use USD. New orders reject mismatched
 
 OPEN buy limits reserve quantity times limit price; OPEN sell limits reserve shares. Actual cash/ownership changes only on a fill. The trading service serializes SQLite writes so orders cannot spend other reservations or oversell. Limits fill on placement or explicit processing, not in a background task. The frontend's refresh/advance controls call processing explicitly.
 
-Learning completion and quiz attempts must persist through the shared database and session. Person 3 proposes the needed fields; Person 1 coordinates their addition to shared models. Do not store progress in a second database or invent a fallback schema.
+Learning completion and quiz attempts persist through the shared database/session with `LearningProgress` and `QuizAttempt` in `app.models`. Startup creates missing tables through the existing metadata initialization; routers neither declare fallback models nor create tables during requests.
 
 `PriceSnapshot` and `/api/stocks/{ticker}/history` provide dated source-labelled observations. `data/prices.json` supplies 90 artificial weekday points per sample ticker; it is not verified market history or a benchmark. Demo advancement adds simulated observations; optional Finnhub quotes add provider observations. The API keeps artificial and provider chart series separate. No benchmark series is bundled: Persons 2/3 must check source/time alignment and suitability rather than assume beta/correlation/VaR inputs exist. `PortfolioSnapshot` records actual account valuations, not hypothetical pre-purchase returns.
 
@@ -116,7 +118,7 @@ Learning completion and quiz attempts must persist through the shared database a
 ## Development and handoff
 
 1. All developers clone the same repository; branch names and commands are in [SETUP.md](SETUP.md).
-2. Shared infrastructure and trading are implemented. Persons 2/3 review the published models/API and confirm their remaining history/benchmark/learning-persistence needs before dependent development.
+2. Shared infrastructure, trading and analytics/learning are integrated. Review published models/API before dependent development; benchmark data remains unavailable and analytics does not fabricate beta.
 3. Develop within owned files against confirmed interfaces; use clearly labelled sample data where real inputs are unavailable.
 4. Verify the module independently, document commands/results and submit a reviewed pull request. Do not directly commit to `main` or force-push shared branches.
-5. Integrate trading first, intelligence second, analytics/learning third. Verify frontend-to-API-to-database behavior incrementally and run the final master-prompt user journey together.
+5. Trading and analytics/learning are integrated; intelligence remains pending. Verify frontend-to-API-to-database behavior incrementally and run the complete master-prompt user journey once all modules are connected.

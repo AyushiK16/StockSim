@@ -2,7 +2,7 @@
 
 ## Status and conventions
 
-Person 1's trading endpoints below are implemented. Person 2's intelligence and Person 3's analytics/learning endpoints remain integration targets; their source files are not present yet.
+Person 1's trading endpoints and Person 3's analytics/learning endpoints below are integrated. Person 2's intelligence endpoints remain integration targets.
 
 Base URL: `http://localhost:8000/api`. Runtime schema and request forms: `http://localhost:8000/docs`.
 
@@ -10,7 +10,7 @@ Base URL: `http://localhost:8000/api`. Runtime schema and request forms: `http:/
 - JSON uses snake_case and numeric money. Python calculations use Decimal; persisted monetary values use `Numeric(14,4)` with four-decimal `ROUND_HALF_UP` rounding. The UI normally displays two currency decimals.
 - Tickers are trimmed and uppercased. Timestamps are ISO 8601 UTC; UI times are browser-local.
 - Application errors: `{"detail":"message","code":"ERROR_CODE"}`. Validation failures use FastAPI's HTTP 422 `detail` list. Unknown tickers/orders are 404; insufficient available funds/shares or mismatched currencies are 400; non-open cancellation is 409; unavailable execution quotes are 503.
-- Data source labels are `live`, `delayed`, `historical`, `simulated` or `sample`. Do not infer live data from a response timestamp.
+- Individual data source labels are `live`, `delayed`, `historical`, `simulated` or `sample`. Analytics aggregates may use `mixed` with a `data_sources` list; absent risk history uses `unavailable`. Do not infer live data from a response timestamp.
 - The old `symbol`, `avg_cost`, `prev_close` and quote `price` aliases are removed. Use `ticker`, `average_price`, `previous_close` and `current_price`.
 
 ## Shared frontend client
@@ -120,9 +120,9 @@ Transaction fields preserve the master contract:
 
 Account history is recorded on successful fills and explicit refresh/process actions, plus one initial observation when prices permit. It begins with the actual account, not hypothetical returns before its holdings existed. Each observation includes price-source labels; cash-only virtual observations use `simulated`. All history/watchlist/order/transaction APIs are user-isolated through the shared demo-user dependency.
 
-## Teammate integration targets (not implemented here)
+## Remaining teammate integration targets
 
-Persons 2 and 3 own their modules; keep the master prompt's endpoints and shared fields. They provide completed routers/components and dependency requests for Person 1 to register. See [CONTRACT.md](CONTRACT.md) for paths and prefixes.
+Person 2 provides completed routers/components and dependency requests for Person 1 to register. See [CONTRACT.md](CONTRACT.md) for paths and prefixes.
 
 ### Person 2: news and sentiment
 
@@ -135,7 +135,7 @@ News fields: `id`, `ticker`, `headline`, `summary`, `source`, `published_at`, `s
 
 VADER compound scores range from -1 to 1; labels are positive/negative/neutral. Person 2 defines thresholds, filters, aggregation windows and empty results. Use tickers from the shared catalogue or coordinate additions; do not silently assume illustrative RELIANCE data exists. Sentiment is classification, not a guaranteed price prediction.
 
-### Person 3: analytics and learning
+## Analytics and learning (integrated)
 
 - `GET /api/analytics/portfolio`
 - `GET /api/analytics/sectors`
@@ -147,6 +147,37 @@ VADER compound scores range from -1 to 1; labels are positive/negative/neutral. 
 - `GET /api/learning/quizzes`
 - `POST /api/learning/quizzes/submit`
 
-Analytics summary master fields: `total_value`, `cash_balance`, `invested_value`, `total_profit_loss`, `profit_loss_percentage`, `diversification_score`, `risk_level`. Person 3 documents scoring/percentage methodology and data sufficiency; do not assume the illustrative master numbers define formulas. Alerts include severity, explanation, affected stock/sector and an educational recommendation. Scenarios must not mutate the trading portfolio.
+### Portfolio, sectors and risk
 
-Use actual shared holdings/cost basis/transactions and source-labelled price observations. Artificial sample history is not evidence of real-world risk. Do not invent beta/correlation/VaR with unsuitable or insufficient data. Learning progress/quiz attempts require coordinated shared persistence; no second database. Person 3 defines lesson/question IDs and server-side grading before integration.
+Analytics reads the same stored holdings, stock metadata and exact remaining cost basis as the trading portfolio; it does not fetch provider quotes or mutate account state. Missing held quotes or mixed wallet/stock currencies return 503 rather than valuing at purchase cost.
+
+`/analytics/portfolio` returns `total_value`, `cash_balance`, `invested_value`, `total_profit_loss`, `profit_loss_percentage`, `diversification_score`, `risk_level`, `asset_allocation`, `holdings`, `data_source` and `data_sources`. In this analytics response, `total_profit_loss` is **unrealised holding P&L**, unlike the trading portfolio's realised-plus-unrealised field. Its percentage divides unrealised P&L by remaining cost basis. Equity weights divide by equity market value; portfolio weights include cash. Monetary analytics outputs are rounded to two decimals.
+
+`/analytics/sectors` returns `{total_equities_value,sector_count,data_source,data_sources,sectors}` with market value, cost basis, P&L, equity/portfolio allocation percentages and tickers per sector.
+
+Diversification is an educational concentration heuristic, not a prediction: cash-only scores 0, one stock scores 15; otherwise round `(1 - sum(equity_weight²)) * 100 + min(5 * sector_count, 20)`, clamped to 10–100. Risk is High for one stock or a maximum equity weight of at least 60%; Moderate for a maximum weight of at least 35% or at most two sectors; otherwise Low. Cash-only is labelled `Low (100% Cash)`. Alerts explain stock/sector concentration and educational recommendations.
+
+`/analytics/risk` returns the score/rating, alerts and `metrics`. Statistical estimates require at least five common UTC dates across current holdings. The final observation per day is used, missing dates are not filled, and sample/simulated history is never combined with provider history in one estimate. Returns are weighted by current equity values, not actual past ownership. Annualised volatility uses sample standard deviation and 252 trading days; maximum drawdown includes the initial baseline; daily 95% VaR is the fifth percentile of signed returns. Correlation requires multiple stocks; undefined coefficients are null. Beta is null because no benchmark is configured. Insufficient/incompatible history returns null statistics and an explanation.
+
+Sample/simulated estimates are educational examples, **not real-world market risk or observed account returns**. Inspect `metrics.data_source`, `data_sources`, `observations_used` and `methodology_note`.
+
+### Hypothetical scenarios
+
+```json
+{"scenario_type":"single_stock_drop","shock_pct":-10,"target_ticker":"AAPL"}
+```
+
+`scenario_type` accepts `market_drop`, `single_stock_drop`, `sector_drop` or `correlated_drop`; `shock_pct` is a finite percentage from -90 through 90. Single-stock scenarios require a held `target_ticker`; sector/correlated scenarios require a held `target_sector`. Missing/unknown targets return 422. Correlated scenarios apply the same shock to all holdings in the selected sector; they do not infer a statistical correlation model.
+
+Results include baseline/simulated account values, unchanged cash, total impact and per-position changes, with `is_simulation: true` and source `simulated`. No orders, balances or holdings are changed.
+
+### Lessons, progress and quizzes
+
+- `GET /learning/lessons` returns `{total,lessons}` with stable lesson IDs, category, content and key takeaway.
+- `GET /learning/progress` returns completed lesson IDs/count/percentage and saved quiz attempts for the current demo user.
+- `POST /learning/progress` accepts `{"lesson_id":"nse-and-bse","completed":true}` and returns updated progress; `false` undoes completion.
+- `GET /learning/quizzes` accepts optional `lesson_id` and returns questions/options without answer keys.
+- `POST /learning/quizzes/submit` accepts `{"lesson_id":"nse-and-bse","answers":{"q-nse-1":0,"q-nse-2":1}}`. Supply exactly the returned question IDs, each with a strict integer option index. Missing/extra questions or invalid indices return 422 without saving an attempt; unknown lessons return 404.
+- Submission returns score, percentage, pass status and per-question feedback. All answers must be correct to pass; passing automatically completes the lesson. Failed attempts are also saved.
+
+`LearningProgress` and `QuizAttempt` are declared in shared `app.models`; normal application startup creates missing tables in the existing database without resetting trading data. Requests do not create a second database or issue table-creation commands.

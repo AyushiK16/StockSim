@@ -24,11 +24,11 @@ Copy `.env.example` only on first setup. Windows activation is documented in the
 
 API documentation: http://localhost:8000/docs. Use SQLite and the shared demo-user/session dependencies. No API key is needed for default sample/simulated trading. Optional `MARKET_MODE=live` uses Finnhub quotes, labelled delayed; missing/failed provider quotes are display-only and cannot execute trades.
 
-Implemented APIs cover stock search/quotes/history, explicit demo price advancement, wallet/holdings valuation, market and basic limit orders, reservations/cancellation, executed transactions, watchlists and observed account history. See the exact payloads and money rules in the shared API document.
+Implemented APIs cover stock search/quotes/history, explicit demo price advancement, wallet/holdings valuation, market and basic limit orders, reservations/cancellation, executed transactions, watchlists, observed account history, portfolio/sector/risk analytics, hypothetical scenarios, lessons, progress and server-graded quizzes. Analytics uses the shared holdings, exact cost basis and source-labelled history; pandas and NumPy are included in `requirements.txt`. See the exact payloads and money rules in the shared API document.
 
 Startup seeds missing sample records and upgrades the known starter schema atomically. Existing balances, prices and financial records are retained. `data/prices.json` is artificial stock history, not account returns; account observations begin with the actual account and are recorded on fills/explicit refreshes. Exact remaining holding cost is stored separately from rounded unit average prices.
 
-Pending limits are evaluated only on placement and explicit `/api/trade/orders/process` calls; no scheduler, partial fills, fees, FX conversion or real broker connection. News/sentiment, risk analytics and learning remain owned by Persons 2 and 3 and are not implemented here.
+Pending limits are evaluated only on placement and explicit `/api/trade/orders/process` calls; no scheduler, partial fills, fees, FX conversion or real broker connection. News/sentiment remains owned by Person 2 and pending integration.
 
 Person 1 owns shared infrastructure and existing stock/trading/portfolio code. Person 2 adds the intelligence router; Person 3 adds analytics/learning routers. Do not create separate FastAPI applications or databases, and do not register routers in `app/main.py` without Person 1's coordination.
 

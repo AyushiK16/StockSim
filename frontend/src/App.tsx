@@ -3,6 +3,8 @@ import Dashboard from "./trading/Dashboard";
 import StocksPage from "./trading/StocksPage";
 import TradePage from "./trading/TradePage";
 import PortfolioPage from "./trading/PortfolioPage";
+import RiskDashboard from "./analytics/RiskDashboard";
+import LearningHub from "./analytics/LearningHub";
 import "./App.css";
 import "./trading/trading.css";
 
@@ -17,11 +19,13 @@ export default function App() {
           <NavLink className="app-brand" to="/dashboard">
             StockSim <span className="demo-badge">Demo</span>
           </NavLink>
-          <nav className="app-nav" aria-label="Main navigation">
+          <nav className="app-nav" aria-label="Main navigation" style={{ display: "flex", flexWrap: "wrap" }}>
             <NavLink to="/dashboard">Dashboard</NavLink>
             <NavLink to="/stocks">Stocks</NavLink>
             <NavLink to="/trade">Trade</NavLink>
             <NavLink to="/portfolio">Portfolio</NavLink>
+            <NavLink to="/analytics">Analytics</NavLink>
+            <NavLink to="/learning">Learning</NavLink>
           </nav>
         </div>
       </header>
@@ -36,13 +40,14 @@ export default function App() {
           <Route path="/stocks" element={<StocksPage />} />
           <Route path="/trade" element={<TradePage />} />
           <Route path="/portfolio" element={<PortfolioPage />} />
+          <Route path="/analytics" element={<RiskDashboard />} />
+          <Route path="/learning" element={<LearningHub />} />
           <Route path="*" element={<Navigate to="/dashboard" replace />} />
         </Routes>
       </main>
       <footer className="app-footer">
         <p>
-          Market intelligence / Analytics & learning — awaiting module
-          integration.
+          Market intelligence — awaiting module integration.
         </p>
         <p>
           Trading practice only. Price labels identify sample, simulated,

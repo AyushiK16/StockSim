@@ -2,7 +2,7 @@
 
 Educational virtual stock trading, market intelligence, portfolio analytics and financial learning. No real financial transactions.
 
-The shared infrastructure and Person 1's trading module are implemented. Persons 2 and 3 still own the news/sentiment and analytics/learning modules; their pages and routers are not present or falsely advertised as working.
+The shared infrastructure, Person 1's trading module, and Person 3's analytics/learning module are integrated. Person 2's news/sentiment module remains pending integration.
 
 ## Read before starting
 
@@ -42,7 +42,9 @@ Keep the existing `backend/app/` layout rather than creating a second applicatio
 - Virtual market buys/sells, weighted average cost, exact remaining cost basis, realised/unrealised P&L, and transaction history.
 - Basic limit orders with cash/share reservations, favourable-price fills, cancellation and persistent order history.
 - Watchlists, account dashboard and recorded portfolio-performance charts.
-- React routes `/dashboard`, `/stocks`, `/trade?ticker=AAPL` and `/portfolio`, strict TypeScript, Tailwind CSS 4, Recharts and one shared Axios client.
+- React routes `/dashboard`, `/stocks`, `/trade?ticker=AAPL`, `/portfolio`, `/analytics` and `/learning`, strict TypeScript, Tailwind CSS 4, Recharts and one shared Axios client.
+- Portfolio/sector allocation, concentration alerts, source-labelled daily price-history risk estimates and non-mutating hypothetical scenarios.
+- Financial lessons, server-graded quizzes and learning progress/attempts persisted in the shared database.
 
 Default `MARKET_MODE=mock` requires no API keys. Quotes start from sample data; **Advance demo market & check limits** explicitly moves simulated prices. Limits are checked on placement and manual processing, not by a background scheduler. Optional Finnhub quotes are labelled delayed; provider failures display stored prices but disable execution rather than trading on a silent fallback.
 
@@ -52,7 +54,7 @@ Person 1's implementation is a local educational simulator: no authentication, r
 
 `backend/app/database_setup.py` initializes new databases and upgrades the known original starter schema without resetting existing balances, holdings or trades. Quote metadata/cost-basis columns are added to older aligned databases. Missing sample history is seeded separately from account performance: the account chart records actual observations, not invented returns before shares were owned.
 
-The dashboard and all trading flows work without the other modules. The footer marks their pending integration without broken links or fake pages. [API.md](docs/API.md) publishes the implemented interfaces and preserves the teammates' target contracts; [CONTRACT.md](docs/CONTRACT.md) lists exact models/ownership and integration paths.
+The dashboard and all trading flows work without the intelligence module. Analytics and learning are available in the shared navigation; the footer marks only market intelligence as pending. [API.md](docs/API.md) publishes the implemented interfaces and preserves the remaining teammate targets; [CONTRACT.md](docs/CONTRACT.md) lists exact models/ownership and integration paths.
 
 Run `python -m pytest` in `backend/` with its virtual environment active, and `npm run build` in `frontend/`. [SETUP.md](docs/SETUP.md) includes a complete browser walkthrough and optional provider configuration.
 
