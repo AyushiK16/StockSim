@@ -6,7 +6,7 @@ from pathlib import Path
 
 from vaderSentiment.vaderSentiment import SentimentIntensityAnalyzer
 
-from app.errors import MarketDataUnavailable, SymbolNotFound
+from app.errors import MarketDataUnavailable, TickerNotFound
 
 
 # StockSim/data/news.json (this file is StockSim/backend/app/services/intelligence.py)
@@ -73,7 +73,7 @@ def normalize_ticker(ticker: str) -> str:
     """Trim and uppercase a ticker; reject tickers we have no news for."""
     ticker = ticker.strip().upper()
     if ticker not in {article["ticker"] for article in _load_articles()}:
-        raise SymbolNotFound(f"Ticker '{ticker}' was not found.")
+        raise TickerNotFound(f"Ticker '{ticker}' was not found.")
     return ticker
 
 
