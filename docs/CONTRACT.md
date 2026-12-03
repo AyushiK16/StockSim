@@ -6,7 +6,7 @@ Use the StockSim master prompt for product requirements and this document for re
 
 One repository, one React application, one FastAPI application, one SQLite database. No real trading, separate module applications, separate databases, microservices or Docker.
 
-This preparation changes documentation and empty module directories only. Existing source code, models, tests, dependencies and configuration remain unchanged. Target contracts require implementation; they are not a description of the current runtime.
+Person 1's shared infrastructure/trading and Person 3's analytics/learning modules are integrated: TypeScript/Tailwind/Recharts frontend, one Axios client, decimal-safe market/limit orders, portfolio/history/watchlists, labelled sample/provider quotes, risk/scenario analysis and persistent learning. Person 2's intelligence pages/router remain pending integration; no fake pages replace them.
 
 ## Master-prompt path mapping
 
@@ -21,25 +21,25 @@ The backend already uses an `app` package. Keep it; do not create parallel copie
 | `backend/intelligence.py` | Person 2 creates `backend/app/routers/intelligence.py` |
 | `backend/analytics.py` | Person 3 creates `backend/app/routers/analytics.py` |
 | `backend/learning.py` | Person 3 creates `backend/app/routers/learning.py` |
-| `frontend/src/App.tsx`, `main.tsx` | Currently `App.jsx`, `main.jsx`; Person 1 performs the TypeScript cutover |
-| `frontend/src/index.css` | Currently shared `App.css` and `styles/tokens.css`; Person 1 coordinates styling setup |
-| `frontend/src/api/api.ts` | Currently `frontend/src/api/client.js`; Person 1 provides the agreed TypeScript client |
-| `frontend/src/trading/` | Reserved target directory; current pages are in `frontend/src/pages/` |
+| `frontend/src/App.tsx`, `main.tsx` | Implemented at those paths |
+| `frontend/src/index.css` | Tailwind entry stylesheet; shared layout styles remain in `App.css` and base styles in `styles/tokens.css` |
+| `frontend/src/api/api.ts` | Shared default-exported Axios client |
+| `frontend/src/trading/` | Dashboard, StocksPage, TradePage, PortfolioPage, shared display helpers and `trading.css` |
 | Root `.env.example` | Existing `backend/.env.example` and `frontend/.env.example`; keep environment files beside their applications |
 
-The TypeScript client should retain the current default-client convention and `/api` base URL so module requests do not prepend `/api` a second time. Person 1 must publish the final client interface before module pages depend on it.
+The shared client is the default export from `frontend/src/api/api.ts`. From a module page, import it with `import api from '../api/api'`. Its base URL is `VITE_API_URL` or `http://localhost:8000/api`; request paths must not prepend `/api` again. Use its normal typed Axios methods and read `response.data`; see [API.md](API.md) for error handling and existing response types.
 
 ## Ownership
 
 ### Person 1: trading and shared infrastructure
 
-- `frontend/src/App.*`, `main.*`, shared styles, `components/`, `api/`, `trading/`, and all current `pages/` files.
+- `frontend/src/App.tsx`, `main.tsx`, `index.css`, shared styles, `components/`, `api/` and `trading/`.
 - Frontend entry HTML, Vite/TypeScript/Tailwind configuration, `package.json` and `package-lock.json`.
-- `backend/app/main.py`, `config.py`, `db.py`, `deps.py`, `errors.py`, `models.py` and package initializers.
+- `backend/app/main.py`, `config.py`, `db.py`, `database_setup.py`, `deps.py`, `errors.py`, `models.py` and package initializers.
 - Existing stock, trading and portfolio routers, services and schemas.
-- Existing stock, trading and portfolio tests; shared `backend/tests/conftest.py` and integration tests.
+- Existing stock, trading, portfolio and database-migration tests; shared `backend/tests/conftest.py` and integration tests.
 - `backend/requirements.txt`, `.gitignore`, environment examples, READMEs and shared `docs/`.
-- `data/stocks.json` and `data/prices.json` when created.
+- `data/stocks.json` and `data/prices.json`.
 
 Person 1 coordinates shared contract changes and integration, not implementation or repair of everyone else's features.
 
@@ -52,8 +52,8 @@ Person 1 coordinates shared contract changes and integration, not implementation
 
 ### Person 3: analytics and learning
 
-- `frontend/src/analytics/`, including future `RiskDashboard.tsx`, `LearningHub.tsx` and module styling.
-- Future `backend/app/routers/analytics.py` and `learning.py`.
+- `frontend/src/analytics/`, including implemented `RiskDashboard.tsx`, `LearningHub.tsx`, response types and module styling.
+- Implemented `backend/app/routers/analytics.py` and `learning.py`.
 - If necessary, matching analytics/learning services, schemas and module tests.
 - Lesson and quiz content kept with the learning module; shared model additions require Person 1's coordination.
 
@@ -71,11 +71,33 @@ Dependencies such as VADER, Pandas and NumPy must be requested through Person 1'
 
 Before dependent work, Person 1 publishes the implemented shared models and request/response schemas. Person 2 confirms ticker/company links, news fields and price-history access. Person 3 confirms holdings, wallet, transaction, sector, benchmark/history and learning-persistence requirements. All three confirm the contract together.
 
-Required shared trading entities: User, Stock, Holding, Transaction and Watchlist, plus wallet/portfolio and basic limit-order storage. The current code has User, Portfolio, Holding, Transaction and PriceSnapshot only. Do not assume missing models or target fields already exist.
+Implemented shared models in `app.models`:
 
-Learning completion and quiz attempts must persist through the shared database and session. Person 3 proposes the needed fields; Person 1 coordinates their addition to shared models. Do not store progress in a second database or invent a fallback schema.
+| Model | Fields |
+| --- | --- |
+| User | `id`, `email`, `created_at` |
+| Portfolio | `id`, `user_id`, `cash_balance`, `currency` |
+| Stock | `id`, `ticker`, `name`, `sector`, `current_price`, `previous_close`, `currency`, `exchange`, `data_source`, `quote_as_of`, `quote_fetched_at`, `simulation_step` |
+| Holding | `id`, `portfolio_id`, `stock_id`, `quantity`, `average_price`, nullable legacy/manual `cost_basis` |
+| Transaction | `id`, `portfolio_id`, `stock_id`, `transaction_type`, `quantity`, `price`, `total_amount`, `realized_profit_loss`, `timestamp` |
+| PriceSnapshot | `id`, `stock_id`, `price`, `previous_close`, `timestamp`, `data_source` |
+| Watchlist | `id`, `user_id`, `stock_id`, `created_at` |
+| Order | `id`, `portfolio_id`, `stock_id`, `transaction_type`, `order_type`, `quantity`, `limit_price`, `status`, `filled_price`, `transaction_id`, `created_at`, `filled_at` |
+| PortfolioSnapshot | `id`, `portfolio_id`, `timestamp`, `cash_balance`, `holdings_value`, `total_value`, `data_sources` |
+| LearningProgress | `id`, `user_id`, `lesson_id`, `completed`, `completed_at`; unique per user/lesson |
+| QuizAttempt | `id`, `user_id`, `lesson_id`, `score`, `total_questions`, `submitted_at` |
 
-Historical observations need ticker, date/time, closing price, provenance and a consistent time basis. Benchmark identity, dates and data suitability must be agreed before beta/correlation/VaR work. No historical-price or news fixture is included in this preparation. Agree fixture formats before creating `data/stocks.json`, `prices.json` and `news.json`; never treat current fixed quotes as historical observations.
+Join holdings, transactions and snapshots to `Stock` through `stock_id` to obtain ticker/company/sector metadata. Holdings are unique per portfolio/stock; watchlist entries are unique per user/stock. SQLite foreign keys are enabled. Money uses Decimal/`Numeric(14,4)` with four-decimal rounding; timestamps round-trip in UTC. `Holding.cost_basis` preserves actual remaining purchase cost independently of rounded `average_price`; use it or the portfolio API's `invested_value` for financial calculations. Legacy costs are backfilled from the only stored quantity/average information available.
+
+The demo wallet and supplied NASDAQ stocks use USD. New orders reject mismatched wallet/stock currencies, pending mismatches are skipped, and mixed-currency holdings are not summed as if equivalent. Unknown legacy tickers remain preserved with unavailable quotes/`Unknown` metadata; no prices are invented.
+
+`app.database_setup.initialize_database` seeds missing demo records and upgrades the original/previous aligned schema atomically. It preserves existing balances/prices, adds quote/cost metadata and initializes account observations only when all holdings can be valued in the wallet currency.
+
+OPEN buy limits reserve quantity times limit price; OPEN sell limits reserve shares. Actual cash/ownership changes only on a fill. The trading service serializes SQLite writes so orders cannot spend other reservations or oversell. Limits fill on placement or explicit processing, not in a background task. The frontend's refresh/advance controls call processing explicitly.
+
+Learning completion and quiz attempts persist through the shared database/session with `LearningProgress` and `QuizAttempt` in `app.models`. Startup creates missing tables through the existing metadata initialization; routers neither declare fallback models nor create tables during requests.
+
+`PriceSnapshot` and `/api/stocks/{ticker}/history` provide dated source-labelled observations. `data/prices.json` supplies 90 artificial weekday points per sample ticker; it is not verified market history or a benchmark. Demo advancement adds simulated observations; optional Finnhub quotes add provider observations. The API keeps artificial and provider chart series separate. No benchmark series is bundled: Persons 2/3 must check source/time alignment and suitability rather than assume beta/correlation/VaR inputs exist. `PortfolioSnapshot` records actual account valuations, not hypothetical pre-purchase returns.
 
 ## Integration conventions
 
@@ -86,6 +108,7 @@ Historical observations need ticker, date/time, closing price, provenance and a 
 - The intelligence router has no router-level prefix; its handler paths are `/news`, `/news/{ticker}`, `/sentiment/{ticker}` and `/sentiment/{ticker}/history`. Person 1 supplies `/api` on registration, as for existing routers. Never double-prefix an endpoint.
 - Persons 2 and 3 provide module filenames, router imports, component exports, desired UI routes, dependency requests and verification instructions. Person 1 performs central router/navigation registration.
 - Target page exports are default `News`, `Sentiment`, `RiskDashboard` and `LearningHub` components. Target UI routes: `/news`, `/sentiment`, `/analytics` and `/learning`; news/sentiment pages must support selecting a ticker without altering shared navigation themselves.
+- Once their real files are merged, Person 1 registers the routers and adds the agreed page imports/routes/navigation. Until then the trading shell shows an integration-status footer, not broken links. Module developers provide their completed default exports and exact imports; do not create duplicate apps, navigation or shared clients.
 - Pages use the shared API client and handle loading, empty and error states. Keep module CSS scoped; do not restyle global navigation from a module.
 - Use Python Decimal and suitable SQLAlchemy numeric columns for balances, trade amounts and average costs. JSON financial fields remain numbers. Do not round intermediate calculations using binary floating-point money.
 - Normalize tickers consistently; use timezone-aware UTC timestamps. Validate positive quantities/prices and keep wallet/holding/transaction updates atomic.
@@ -95,7 +118,7 @@ Historical observations need ticker, date/time, closing price, provenance and a 
 ## Development and handoff
 
 1. All developers clone the same repository; branch names and commands are in [SETUP.md](SETUP.md).
-2. Person 1 completes shared TypeScript/styling/client setup and model/API alignment first. Coordinate that cutover before dependent module development.
+2. Shared infrastructure, trading and analytics/learning are integrated. Review published models/API before dependent development; benchmark data remains unavailable and analytics does not fabricate beta.
 3. Develop within owned files against confirmed interfaces; use clearly labelled sample data where real inputs are unavailable.
 4. Verify the module independently, document commands/results and submit a reviewed pull request. Do not directly commit to `main` or force-push shared branches.
-5. Integrate trading first, intelligence second, analytics/learning third. Verify frontend-to-API-to-database behavior incrementally and run the final master-prompt user journey together.
+5. Trading and analytics/learning are integrated; intelligence remains pending. Verify frontend-to-API-to-database behavior incrementally and run the complete master-prompt user journey once all modules are connected.

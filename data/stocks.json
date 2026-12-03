@@ -1,0 +1,15 @@
+{
+  "data_source": "sample",
+  "currency": "USD",
+  "exchange": "NASDAQ",
+  "stocks": [
+    { "ticker": "AAPL", "name": "Apple", "sector": "Information Technology", "current_price": 200.00, "previous_close": 198.00 },
+    { "ticker": "MSFT", "name": "Microsoft", "sector": "Information Technology", "current_price": 400.00, "previous_close": 398.00 },
+    { "ticker": "GOOGL", "name": "Alphabet", "sector": "Communication Services", "current_price": 150.00, "previous_close": 148.00 },
+    { "ticker": "AMZN", "name": "Amazon", "sector": "Consumer Discretionary", "current_price": 180.00, "previous_close": 178.00 },
+    { "ticker": "TSLA", "name": "Tesla", "sector": "Consumer Discretionary", "current_price": 250.00, "previous_close": 248.00 },
+    { "ticker": "NVDA", "name": "NVIDIA", "sector": "Information Technology", "current_price": 120.00, "previous_close": 118.00 },
+    { "ticker": "META", "name": "Meta Platforms", "sector": "Communication Services", "current_price": 500.00, "previous_close": 498.00 },
+    { "ticker": "NFLX", "name": "Netflix", "sector": "Communication Services", "current_price": 600.00, "previous_close": 598.00 }
+  ]
+}
