@@ -143,7 +143,7 @@ Use mock mode. These example prices assume a fresh, unchanged demo database; do 
 7. Place a sell LIMIT above the current quote, verify shares are reserved, then cancel it from Portfolio. Ownership/cash must not change; available shares must return.
 8. Try to overspend or sell reserved/excess shares. The order must fail without changing holdings, wallet or execution history.
 9. Inspect the portfolio's recorded account chart, transactions and order history. Pending/cancelled orders are not transactions. Reload and confirm persistence; remove a watchlist entry and confirm its removal persists.
-10. Resize to a phone-width window and navigate between pages. Tables scroll inside their panels. Analytics and learning are integrated; only news/sentiment remains pending.
+10. Resize to a phone-width window and navigate between trading, analytics, learning, news and sentiment. Tables scroll inside their panels.
 
 Pending limits are evaluated on placement and explicit **Refresh quotes & check limits** calls; there is no background scheduler and no reconstruction of crossings between checks. All orders are full-fill or unfilled, with no fees, shorts or FX conversion. Account history records observations from this account, not hypothetical returns before it held shares.
 
@@ -162,6 +162,15 @@ npm run build
 `npm run build` checks TypeScript before building. Use `npm run typecheck` to check types without generating a production bundle. Vite's development server alone does not report all TypeScript errors.
 
 Backend tests use isolated in-memory or temporary-file SQLite and sample market inputs, including legacy migration/rollback scenarios. They do not access real providers or your configured local database. Tests and builds do not replace exercising a completed feature through the running application.
+
+### Verify news and sentiment
+
+Install the updated backend requirements in the existing virtual environment, then restart the backend; `vaderSentiment` is required. No API key or database migration is needed for bundled sample news.
+
+1. Open **News** (`/news`), select a ticker, filter sentiment/category and search headlines. Check the sample labels and no-results state.
+2. Open **Sentiment** (`/sentiment`), change tickers and inspect counts, average scores and the chart. Sentiment is not a price prediction.
+3. Sample/simulated prices must be identified as artificial; provider observations retain their actual source labels. Missing price history leaves sentiment visible.
+4. Check both pages at phone width, then revisit Analytics and Learning to confirm shared navigation still works.
 
 ### Verify analytics and learning
 
@@ -184,9 +193,9 @@ python -m pytest tests/test_analytics_learning.py -v
 ## Working together
 
 - Use the same master prompt with your own person number; supply the local contract and API documentation too.
-- Person 1's shared infrastructure/trading and Person 3's analytics/learning are integrated. Person 2's intelligence endpoints/pages still need coordinated integration against the published models/API.
+- All three modules are integrated against the published models/API; coordinate shared-interface changes with their owners.
 - Request shared dependency/model/client/navigation changes from Person 1. Do not independently edit protected files.
 - Commit only relevant owned files and explicitly agreed shared changes; push your assigned feature branch and open a reviewed pull request to `main`.
 - Include module setup, API/component integration details, dependency requests and observed verification results in the pull request.
 - Keep credentials, `.env`, databases, virtual environments, `node_modules` and build output local. Environment examples must contain no secrets.
-- Keep the integrated trading/analytics/learning flows working while connecting intelligence, then verify the complete master-prompt user journey.
+- Keep all integrated flows working and verify the complete master-prompt user journey before merging shared changes.

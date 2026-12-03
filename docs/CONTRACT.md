@@ -6,7 +6,7 @@ Use the StockSim master prompt for product requirements and this document for re
 
 One repository, one React application, one FastAPI application, one SQLite database. No real trading, separate module applications, separate databases, microservices or Docker.
 
-Person 1's shared infrastructure/trading and Person 3's analytics/learning modules are integrated: TypeScript/Tailwind/Recharts frontend, one Axios client, decimal-safe market/limit orders, portfolio/history/watchlists, labelled sample/provider quotes, risk/scenario analysis and persistent learning. Person 2's intelligence pages/router remain pending integration; no fake pages replace them.
+All three modules are integrated: TypeScript/Tailwind/Recharts frontend, one Axios client, decimal-safe market/limit orders, portfolio/history/watchlists, labelled sample/provider quotes, sample news with VADER sentiment, risk/scenario analysis and persistent learning.
 
 ## Master-prompt path mapping
 
@@ -45,10 +45,10 @@ Person 1 coordinates shared contract changes and integration, not implementation
 
 ### Person 2: intelligence
 
-- `frontend/src/intelligence/`, including future `News.tsx`, `Sentiment.tsx` and module styling.
-- Future `backend/app/routers/intelligence.py`.
-- If necessary, matching `backend/app/services/intelligence.py`, `schemas/intelligence.py` and `backend/tests/test_intelligence.py`.
-- `data/news.json` when created, using the shared news contract and explicit sample labelling.
+- `frontend/src/intelligence/`, including implemented `News.tsx`, `Sentiment.tsx`, response types and module styling.
+- Implemented `backend/app/routers/intelligence.py`.
+- Matching `backend/app/services/intelligence.py`, `schemas/intelligence.py` and `backend/tests/test_intelligence.py`.
+- `data/news.json`, using the shared news contract and explicit sample labelling.
 
 ### Person 3: analytics and learning
 
@@ -121,4 +121,4 @@ Learning completion and quiz attempts persist through the shared database/sessio
 2. Shared infrastructure, trading and analytics/learning are integrated. Review published models/API before dependent development; benchmark data remains unavailable and analytics does not fabricate beta.
 3. Develop within owned files against confirmed interfaces; use clearly labelled sample data where real inputs are unavailable.
 4. Verify the module independently, document commands/results and submit a reviewed pull request. Do not directly commit to `main` or force-push shared branches.
-5. Trading and analytics/learning are integrated; intelligence remains pending. Verify frontend-to-API-to-database behavior incrementally and run the complete master-prompt user journey once all modules are connected.
+5. Trading, intelligence and analytics/learning are integrated. Verify frontend-to-API-to-database behavior incrementally and run the complete master-prompt user journey when changing shared interfaces.

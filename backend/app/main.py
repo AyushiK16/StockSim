@@ -12,7 +12,7 @@ from app.db import engine
 from app.deps import get_current_user, get_db
 from app.errors import AppError
 from app.models import User
-from app.routers import analytics, learning, portfolio, stocks, trading
+from app.routers import analytics, intelligence, learning, portfolio, stocks, trading
 
 
 @asynccontextmanager
@@ -52,3 +52,4 @@ app.include_router(trading.router, prefix="/api")
 app.include_router(portfolio.router, prefix="/api")
 app.include_router(analytics.router, prefix="/api")
 app.include_router(learning.router, prefix="/api")
+app.include_router(intelligence.router, prefix="/api")
