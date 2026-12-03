@@ -42,6 +42,11 @@ p {
   margin: 0;
 }
 
+h1 {
+  font-size: 2rem;
+  font-weight: 700;
+}
+
 a {
   color: var(--color-primary);
   text-underline-offset: 0.2em;

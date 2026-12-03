@@ -8,9 +8,8 @@ from sqlalchemy.pool import StaticPool
 
 from app import deps, main
 from app.config import settings
-from app.db import Base
+from app.database_setup import initialize_database
 from app.deps import get_db
-from app.models import Portfolio, User
 
 
 @pytest.fixture
@@ -24,9 +23,8 @@ def test_engine(monkeypatch):
     monkeypatch.setattr(settings, "MARKET_MODE", "mock")
     monkeypatch.setattr(settings, "STARTING_BALANCE", Decimal("10000"))
     monkeypatch.setattr(main, "engine", engine)
-    monkeypatch.setattr(main, "SessionLocal", session_factory)
     monkeypatch.setattr(deps, "SessionLocal", session_factory)
-    Base.metadata.create_all(bind=engine)
+    initialize_database(engine)
     yield engine
     engine.dispose()
 
@@ -35,10 +33,6 @@ def test_engine(monkeypatch):
 def db_session(test_engine):
     session_factory = sessionmaker(bind=test_engine, autoflush=False, expire_on_commit=False)
     with session_factory() as db:
-        db.add(User(id=1, email="demo@stocksim.local"))
-        db.flush()
-        db.add(Portfolio(user_id=1, cash_balance=settings.STARTING_BALANCE))
-        db.commit()
         yield db
 
 

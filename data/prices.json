@@ -1,0 +1,3607 @@
+{
+  "data_source": "sample",
+  "currency": "USD",
+  "description": "Artificial educational prices: deterministic trend and sine variation, not real historical observations. Final two points match the sample catalogue.",
+  "prices": [
+    {
+      "ticker": "AAPL",
+      "timestamp": "2026-07-27T16:00:00+00:00",
+      "price": 172.0
+    },
+    {
+      "ticker": "AAPL",
+      "timestamp": "2026-07-28T16:00:00+00:00",
+      "price": 173.4759
+    },
+    {
+      "ticker": "AAPL",
+      "timestamp": "2026-07-29T16:00:00+00:00",
+      "price": 174.9196
+    },
+    {
+      "ticker": "AAPL",
+      "timestamp": "2026-07-30T16:00:00+00:00",
+      "price": 176.2998
+    },
+    {
+      "ticker": "AAPL",
+      "timestamp": "2026-07-31T16:00:00+00:00",
+      "price": 177.587
+    },
+    {
+      "ticker": "AAPL",
+      "timestamp": "2026-08-03T16:00:00+00:00",
+      "price": 178.7543
+    },
+    {
+      "ticker": "AAPL",
+      "timestamp": "2026-08-04T16:00:00+00:00",
+      "price": 179.7779
+    },
+    {
+      "ticker": "AAPL",
+      "timestamp": "2026-08-05T16:00:00+00:00",
+      "price": 180.6384
+    },
+    {
+      "ticker": "AAPL",
+      "timestamp": "2026-08-06T16:00:00+00:00",
+      "price": 181.3204
+    },
+    {
+      "ticker": "AAPL",
+      "timestamp": "2026-08-07T16:00:00+00:00",
+      "price": 181.8139
+    },
+    {
+      "ticker": "AAPL",
+      "timestamp": "2026-08-10T16:00:00+00:00",
+      "price": 182.1139
+    },
+    {
+      "ticker": "AAPL",
+      "timestamp": "2026-08-11T16:00:00+00:00",
+      "price": 182.2208
+    },
+    {
+      "ticker": "AAPL",
+      "timestamp": "2026-08-12T16:00:00+00:00",
+      "price": 182.1404
+    },
+    {
+      "ticker": "AAPL",
+      "timestamp": "2026-08-13T16:00:00+00:00",
+      "price": 181.8835
+    },
+    {
+      "ticker": "AAPL",
+      "timestamp": "2026-08-14T16:00:00+00:00",
+      "price": 181.4661
+    },
+    {
+      "ticker": "AAPL",
+      "timestamp": "2026-08-17T16:00:00+00:00",
+      "price": 180.9084
+    },
+    {
+      "ticker": "AAPL",
+      "timestamp": "2026-08-18T16:00:00+00:00",
+      "price": 180.2346
+    },
+    {
+      "ticker": "AAPL",
+      "timestamp": "2026-08-19T16:00:00+00:00",
+      "price": 179.4721
+    },
+    {
+      "ticker": "AAPL",
+      "timestamp": "2026-08-20T16:00:00+00:00",
+      "price": 178.6508
+    },
+    {
+      "ticker": "AAPL",
+      "timestamp": "2026-08-21T16:00:00+00:00",
+      "price": 177.802
+    },
+    {
+      "ticker": "AAPL",
+      "timestamp": "2026-08-24T16:00:00+00:00",
+      "price": 176.9582
+    },
+    {
+      "ticker": "AAPL",
+      "timestamp": "2026-08-25T16:00:00+00:00",
+      "price": 176.1513
+    },
+    {
+      "ticker": "AAPL",
+      "timestamp": "2026-08-26T16:00:00+00:00",
+      "price": 175.4124
+    },
+    {
+      "ticker": "AAPL",
+      "timestamp": "2026-08-27T16:00:00+00:00",
+      "price": 174.7708
+    },
+    {
+      "ticker": "AAPL",
+      "timestamp": "2026-08-28T16:00:00+00:00",
+      "price": 174.2529
+    },
+    {
+      "ticker": "AAPL",
+      "timestamp": "2026-08-31T16:00:00+00:00",
+      "price": 173.8819
+    },
+    {
+      "ticker": "AAPL",
+      "timestamp": "2026-09-01T16:00:00+00:00",
+      "price": 173.6767
+    },
+    {
+      "ticker": "AAPL",
+      "timestamp": "2026-09-02T16:00:00+00:00",
+      "price": 173.6517
+    },
+    {
+      "ticker": "AAPL",
+      "timestamp": "2026-09-03T16:00:00+00:00",
+      "price": 173.8163
+    },
+    {
+      "ticker": "AAPL",
+      "timestamp": "2026-09-04T16:00:00+00:00",
+      "price": 174.1747
+    },
+    {
+      "ticker": "AAPL",
+      "timestamp": "2026-09-07T16:00:00+00:00",
+      "price": 174.7257
+    },
+    {
+      "ticker": "AAPL",
+      "timestamp": "2026-09-08T16:00:00+00:00",
+      "price": 175.4628
+    },
+    {
+      "ticker": "AAPL",
+      "timestamp": "2026-09-09T16:00:00+00:00",
+      "price": 176.3741
+    },
+    {
+      "ticker": "AAPL",
+      "timestamp": "2026-09-10T16:00:00+00:00",
+      "price": 177.4432
+    },
+    {
+      "ticker": "AAPL",
+      "timestamp": "2026-09-11T16:00:00+00:00",
+      "price": 178.6492
+    },
+    {
+      "ticker": "AAPL",
+      "timestamp": "2026-09-14T16:00:00+00:00",
+      "price": 179.9674
+    },
+    {
+      "ticker": "AAPL",
+      "timestamp": "2026-09-15T16:00:00+00:00",
+      "price": 181.3699
+    },
+    {
+      "ticker": "AAPL",
+      "timestamp": "2026-09-16T16:00:00+00:00",
+      "price": 182.8267
+    },
+    {
+      "ticker": "AAPL",
+      "timestamp": "2026-09-17T16:00:00+00:00",
+      "price": 184.3059
+    },
+    {
+      "ticker": "AAPL",
+      "timestamp": "2026-09-18T16:00:00+00:00",
+      "price": 185.7755
+    },
+    {
+      "ticker": "AAPL",
+      "timestamp": "2026-09-21T16:00:00+00:00",
+      "price": 187.2033
+    },
+    {
+      "ticker": "AAPL",
+      "timestamp": "2026-09-22T16:00:00+00:00",
+      "price": 188.5586
+    },
+    {
+      "ticker": "AAPL",
+      "timestamp": "2026-09-23T16:00:00+00:00",
+      "price": 189.8124
+    },
+    {
+      "ticker": "AAPL",
+      "timestamp": "2026-09-24T16:00:00+00:00",
+      "price": 190.9388
+    },
+    {
+      "ticker": "AAPL",
+      "timestamp": "2026-09-25T16:00:00+00:00",
+      "price": 191.9152
+    },
+    {
+      "ticker": "AAPL",
+      "timestamp": "2026-09-28T16:00:00+00:00",
+      "price": 192.7233
+    },
+    {
+      "ticker": "AAPL",
+      "timestamp": "2026-09-29T16:00:00+00:00",
+      "price": 193.3495
+    },
+    {
+      "ticker": "AAPL",
+      "timestamp": "2026-09-30T16:00:00+00:00",
+      "price": 193.785
+    },
+    {
+      "ticker": "AAPL",
+      "timestamp": "2026-10-01T16:00:00+00:00",
+      "price": 194.0266
+    },
+    {
+      "ticker": "AAPL",
+      "timestamp": "2026-10-02T16:00:00+00:00",
+      "price": 194.0763
+    },
+    {
+      "ticker": "AAPL",
+      "timestamp": "2026-10-05T16:00:00+00:00",
+      "price": 193.9414
+    },
+    {
+      "ticker": "AAPL",
+      "timestamp": "2026-10-06T16:00:00+00:00",
+      "price": 193.6344
+    },
+    {
+      "ticker": "AAPL",
+      "timestamp": "2026-10-07T16:00:00+00:00",
+      "price": 193.1724
+    },
+    {
+      "ticker": "AAPL",
+      "timestamp": "2026-10-08T16:00:00+00:00",
+      "price": 192.5771
+    },
+    {
+      "ticker": "AAPL",
+      "timestamp": "2026-10-09T16:00:00+00:00",
+      "price": 191.8736
+    },
+    {
+      "ticker": "AAPL",
+      "timestamp": "2026-10-12T16:00:00+00:00",
+      "price": 191.0902
+    },
+    {
+      "ticker": "AAPL",
+      "timestamp": "2026-10-13T16:00:00+00:00",
+      "price": 190.2572
+    },
+    {
+      "ticker": "AAPL",
+      "timestamp": "2026-10-14T16:00:00+00:00",
+      "price": 189.4065
+    },
+    {
+      "ticker": "AAPL",
+      "timestamp": "2026-10-15T16:00:00+00:00",
+      "price": 188.5704
+    },
+    {
+      "ticker": "AAPL",
+      "timestamp": "2026-10-16T16:00:00+00:00",
+      "price": 187.7808
+    },
+    {
+      "ticker": "AAPL",
+      "timestamp": "2026-10-19T16:00:00+00:00",
+      "price": 187.0683
+    },
+    {
+      "ticker": "AAPL",
+      "timestamp": "2026-10-20T16:00:00+00:00",
+      "price": 186.4612
+    },
+    {
+      "ticker": "AAPL",
+      "timestamp": "2026-10-21T16:00:00+00:00",
+      "price": 185.9853
+    },
+    {
+      "ticker": "AAPL",
+      "timestamp": "2026-10-22T16:00:00+00:00",
+      "price": 185.6624
+    },
+    {
+      "ticker": "AAPL",
+      "timestamp": "2026-10-23T16:00:00+00:00",
+      "price": 185.5101
+    },
+    {
+      "ticker": "AAPL",
+      "timestamp": "2026-10-26T16:00:00+00:00",
+      "price": 185.5414
+    },
+    {
+      "ticker": "AAPL",
+      "timestamp": "2026-10-27T16:00:00+00:00",
+      "price": 185.7641
+    },
+    {
+      "ticker": "AAPL",
+      "timestamp": "2026-10-28T16:00:00+00:00",
+      "price": 186.1809
+    },
+    {
+      "ticker": "AAPL",
+      "timestamp": "2026-10-29T16:00:00+00:00",
+      "price": 186.7888
+    },
+    {
+      "ticker": "AAPL",
+      "timestamp": "2026-10-30T16:00:00+00:00",
+      "price": 187.5797
+    },
+    {
+      "ticker": "AAPL",
+      "timestamp": "2026-11-02T16:00:00+00:00",
+      "price": 188.5405
+    },
+    {
+      "ticker": "AAPL",
+      "timestamp": "2026-11-03T16:00:00+00:00",
+      "price": 189.6532
+    },
+    {
+      "ticker": "AAPL",
+      "timestamp": "2026-11-04T16:00:00+00:00",
+      "price": 190.8957
+    },
+    {
+      "ticker": "AAPL",
+      "timestamp": "2026-11-05T16:00:00+00:00",
+      "price": 192.2423
+    },
+    {
+      "ticker": "AAPL",
+      "timestamp": "2026-11-06T16:00:00+00:00",
+      "price": 193.6644
+    },
+    {
+      "ticker": "AAPL",
+      "timestamp": "2026-11-09T16:00:00+00:00",
+      "price": 195.1313
+    },
+    {
+      "ticker": "AAPL",
+      "timestamp": "2026-11-10T16:00:00+00:00",
+      "price": 196.611
+    },
+    {
+      "ticker": "AAPL",
+      "timestamp": "2026-11-11T16:00:00+00:00",
+      "price": 198.0713
+    },
+    {
+      "ticker": "AAPL",
+      "timestamp": "2026-11-12T16:00:00+00:00",
+      "price": 199.4805
+    },
+    {
+      "ticker": "AAPL",
+      "timestamp": "2026-11-13T16:00:00+00:00",
+      "price": 200.8081
+    },
+    {
+      "ticker": "AAPL",
+      "timestamp": "2026-11-16T16:00:00+00:00",
+      "price": 202.0262
+    },
+    {
+      "ticker": "AAPL",
+      "timestamp": "2026-11-17T16:00:00+00:00",
+      "price": 203.1096
+    },
+    {
+      "ticker": "AAPL",
+      "timestamp": "2026-11-18T16:00:00+00:00",
+      "price": 204.0371
+    },
+    {
+      "ticker": "AAPL",
+      "timestamp": "2026-11-19T16:00:00+00:00",
+      "price": 204.7917
+    },
+    {
+      "ticker": "AAPL",
+      "timestamp": "2026-11-20T16:00:00+00:00",
+      "price": 205.3612
+    },
+    {
+      "ticker": "AAPL",
+      "timestamp": "2026-11-23T16:00:00+00:00",
+      "price": 205.7385
+    },
+    {
+      "ticker": "AAPL",
+      "timestamp": "2026-11-24T16:00:00+00:00",
+      "price": 205.9219
+    },
+    {
+      "ticker": "AAPL",
+      "timestamp": "2026-11-25T16:00:00+00:00",
+      "price": 205.9151
+    },
+    {
+      "ticker": "AAPL",
+      "timestamp": "2026-11-26T16:00:00+00:00",
+      "price": 198.0
+    },
+    {
+      "ticker": "AAPL",
+      "timestamp": "2026-11-27T16:00:00+00:00",
+      "price": 200.0
+    },
+    {
+      "ticker": "MSFT",
+      "timestamp": "2026-07-27T16:00:00+00:00",
+      "price": 355.7806
+    },
+    {
+      "ticker": "MSFT",
+      "timestamp": "2026-07-28T16:00:00+00:00",
+      "price": 357.5014
+    },
+    {
+      "ticker": "MSFT",
+      "timestamp": "2026-07-29T16:00:00+00:00",
+      "price": 358.8656
+    },
+    {
+      "ticker": "MSFT",
+      "timestamp": "2026-07-30T16:00:00+00:00",
+      "price": 359.8526
+    },
+    {
+      "ticker": "MSFT",
+      "timestamp": "2026-07-31T16:00:00+00:00",
+      "price": 360.4526
+    },
+    {
+      "ticker": "MSFT",
+      "timestamp": "2026-08-03T16:00:00+00:00",
+      "price": 360.6664
+    },
+    {
+      "ticker": "MSFT",
+      "timestamp": "2026-08-04T16:00:00+00:00",
+      "price": 360.5054
+    },
+    {
+      "ticker": "MSFT",
+      "timestamp": "2026-08-05T16:00:00+00:00",
+      "price": 359.9917
+    },
+    {
+      "ticker": "MSFT",
+      "timestamp": "2026-08-06T16:00:00+00:00",
+      "price": 359.1569
+    },
+    {
+      "ticker": "MSFT",
+      "timestamp": "2026-08-07T16:00:00+00:00",
+      "price": 358.0415
+    },
+    {
+      "ticker": "MSFT",
+      "timestamp": "2026-08-10T16:00:00+00:00",
+      "price": 356.694
+    },
+    {
+      "ticker": "MSFT",
+      "timestamp": "2026-08-11T16:00:00+00:00",
+      "price": 355.169
+    },
+    {
+      "ticker": "MSFT",
+      "timestamp": "2026-08-12T16:00:00+00:00",
+      "price": 353.5262
+    },
+    {
+      "ticker": "MSFT",
+      "timestamp": "2026-08-13T16:00:00+00:00",
+      "price": 351.8288
+    },
+    {
+      "ticker": "MSFT",
+      "timestamp": "2026-08-14T16:00:00+00:00",
+      "price": 350.141
+    },
+    {
+      "ticker": "MSFT",
+      "timestamp": "2026-08-17T16:00:00+00:00",
+      "price": 348.5272
+    },
+    {
+      "ticker": "MSFT",
+      "timestamp": "2026-08-18T16:00:00+00:00",
+      "price": 347.0495
+    },
+    {
+      "ticker": "MSFT",
+      "timestamp": "2026-08-19T16:00:00+00:00",
+      "price": 345.7663
+    },
+    {
+      "ticker": "MSFT",
+      "timestamp": "2026-08-20T16:00:00+00:00",
+      "price": 344.7306
+    },
+    {
+      "ticker": "MSFT",
+      "timestamp": "2026-08-21T16:00:00+00:00",
+      "price": 343.9885
+    },
+    {
+      "ticker": "MSFT",
+      "timestamp": "2026-08-24T16:00:00+00:00",
+      "price": 343.5781
+    },
+    {
+      "ticker": "MSFT",
+      "timestamp": "2026-08-25T16:00:00+00:00",
+      "price": 343.5281
+    },
+    {
+      "ticker": "MSFT",
+      "timestamp": "2026-08-26T16:00:00+00:00",
+      "price": 343.8573
+    },
+    {
+      "ticker": "MSFT",
+      "timestamp": "2026-08-27T16:00:00+00:00",
+      "price": 344.5742
+    },
+    {
+      "ticker": "MSFT",
+      "timestamp": "2026-08-28T16:00:00+00:00",
+      "price": 345.6762
+    },
+    {
+      "ticker": "MSFT",
+      "timestamp": "2026-08-31T16:00:00+00:00",
+      "price": 347.1502
+    },
+    {
+      "ticker": "MSFT",
+      "timestamp": "2026-09-01T16:00:00+00:00",
+      "price": 348.9729
+    },
+    {
+      "ticker": "MSFT",
+      "timestamp": "2026-09-02T16:00:00+00:00",
+      "price": 351.1112
+    },
+    {
+      "ticker": "MSFT",
+      "timestamp": "2026-09-03T16:00:00+00:00",
+      "price": 353.5232
+    },
+    {
+      "ticker": "MSFT",
+      "timestamp": "2026-09-04T16:00:00+00:00",
+      "price": 356.1595
+    },
+    {
+      "ticker": "MSFT",
+      "timestamp": "2026-09-07T16:00:00+00:00",
+      "price": 358.9646
+    },
+    {
+      "ticker": "MSFT",
+      "timestamp": "2026-09-08T16:00:00+00:00",
+      "price": 361.878
+    },
+    {
+      "ticker": "MSFT",
+      "timestamp": "2026-09-09T16:00:00+00:00",
+      "price": 364.8366
+    },
+    {
+      "ticker": "MSFT",
+      "timestamp": "2026-09-10T16:00:00+00:00",
+      "price": 367.7757
+    },
+    {
+      "ticker": "MSFT",
+      "timestamp": "2026-09-11T16:00:00+00:00",
+      "price": 370.6314
+    },
+    {
+      "ticker": "MSFT",
+      "timestamp": "2026-09-14T16:00:00+00:00",
+      "price": 373.3419
+    },
+    {
+      "ticker": "MSFT",
+      "timestamp": "2026-09-15T16:00:00+00:00",
+      "price": 375.8495
+    },
+    {
+      "ticker": "MSFT",
+      "timestamp": "2026-09-16T16:00:00+00:00",
+      "price": 378.1022
+    },
+    {
+      "ticker": "MSFT",
+      "timestamp": "2026-09-17T16:00:00+00:00",
+      "price": 380.0551
+    },
+    {
+      "ticker": "MSFT",
+      "timestamp": "2026-09-18T16:00:00+00:00",
+      "price": 381.6713
+    },
+    {
+      "ticker": "MSFT",
+      "timestamp": "2026-09-21T16:00:00+00:00",
+      "price": 382.9236
+    },
+    {
+      "ticker": "MSFT",
+      "timestamp": "2026-09-22T16:00:00+00:00",
+      "price": 383.7948
+    },
+    {
+      "ticker": "MSFT",
+      "timestamp": "2026-09-23T16:00:00+00:00",
+      "price": 384.278
+    },
+    {
+      "ticker": "MSFT",
+      "timestamp": "2026-09-24T16:00:00+00:00",
+      "price": 384.3773
+    },
+    {
+      "ticker": "MSFT",
+      "timestamp": "2026-09-25T16:00:00+00:00",
+      "price": 384.1075
+    },
+    {
+      "ticker": "MSFT",
+      "timestamp": "2026-09-28T16:00:00+00:00",
+      "price": 383.4934
+    },
+    {
+      "ticker": "MSFT",
+      "timestamp": "2026-09-29T16:00:00+00:00",
+      "price": 382.5695
+    },
+    {
+      "ticker": "MSFT",
+      "timestamp": "2026-09-30T16:00:00+00:00",
+      "price": 381.3789
+    },
+    {
+      "ticker": "MSFT",
+      "timestamp": "2026-10-01T16:00:00+00:00",
+      "price": 379.9719
+    },
+    {
+      "ticker": "MSFT",
+      "timestamp": "2026-10-02T16:00:00+00:00",
+      "price": 378.405
+    },
+    {
+      "ticker": "MSFT",
+      "timestamp": "2026-10-05T16:00:00+00:00",
+      "price": 376.7391
+    },
+    {
+      "ticker": "MSFT",
+      "timestamp": "2026-10-06T16:00:00+00:00",
+      "price": 375.0378
+    },
+    {
+      "ticker": "MSFT",
+      "timestamp": "2026-10-07T16:00:00+00:00",
+      "price": 373.3656
+    },
+    {
+      "ticker": "MSFT",
+      "timestamp": "2026-10-08T16:00:00+00:00",
+      "price": 371.7863
+    },
+    {
+      "ticker": "MSFT",
+      "timestamp": "2026-10-09T16:00:00+00:00",
+      "price": 370.3612
+    },
+    {
+      "ticker": "MSFT",
+      "timestamp": "2026-10-12T16:00:00+00:00",
+      "price": 369.1472
+    },
+    {
+      "ticker": "MSFT",
+      "timestamp": "2026-10-13T16:00:00+00:00",
+      "price": 368.1953
+    },
+    {
+      "ticker": "MSFT",
+      "timestamp": "2026-10-14T16:00:00+00:00",
+      "price": 367.5494
+    },
+    {
+      "ticker": "MSFT",
+      "timestamp": "2026-10-15T16:00:00+00:00",
+      "price": 367.2448
+    },
+    {
+      "ticker": "MSFT",
+      "timestamp": "2026-10-16T16:00:00+00:00",
+      "price": 367.3074
+    },
+    {
+      "ticker": "MSFT",
+      "timestamp": "2026-10-19T16:00:00+00:00",
+      "price": 367.7529
+    },
+    {
+      "ticker": "MSFT",
+      "timestamp": "2026-10-20T16:00:00+00:00",
+      "price": 368.5864
+    },
+    {
+      "ticker": "MSFT",
+      "timestamp": "2026-10-21T16:00:00+00:00",
+      "price": 369.8022
+    },
+    {
+      "ticker": "MSFT",
+      "timestamp": "2026-10-22T16:00:00+00:00",
+      "price": 371.3841
+    },
+    {
+      "ticker": "MSFT",
+      "timestamp": "2026-10-23T16:00:00+00:00",
+      "price": 373.3057
+    },
+    {
+      "ticker": "MSFT",
+      "timestamp": "2026-10-26T16:00:00+00:00",
+      "price": 375.5311
+    },
+    {
+      "ticker": "MSFT",
+      "timestamp": "2026-10-27T16:00:00+00:00",
+      "price": 378.0161
+    },
+    {
+      "ticker": "MSFT",
+      "timestamp": "2026-10-28T16:00:00+00:00",
+      "price": 380.7093
+    },
+    {
+      "ticker": "MSFT",
+      "timestamp": "2026-10-29T16:00:00+00:00",
+      "price": 383.5534
+    },
+    {
+      "ticker": "MSFT",
+      "timestamp": "2026-10-30T16:00:00+00:00",
+      "price": 386.4872
+    },
+    {
+      "ticker": "MSFT",
+      "timestamp": "2026-11-02T16:00:00+00:00",
+      "price": 389.4467
+    },
+    {
+      "ticker": "MSFT",
+      "timestamp": "2026-11-03T16:00:00+00:00",
+      "price": 392.3674
+    },
+    {
+      "ticker": "MSFT",
+      "timestamp": "2026-11-04T16:00:00+00:00",
+      "price": 395.1857
+    },
+    {
+      "ticker": "MSFT",
+      "timestamp": "2026-11-05T16:00:00+00:00",
+      "price": 397.841
+    },
+    {
+      "ticker": "MSFT",
+      "timestamp": "2026-11-06T16:00:00+00:00",
+      "price": 400.2771
+    },
+    {
+      "ticker": "MSFT",
+      "timestamp": "2026-11-09T16:00:00+00:00",
+      "price": 402.444
+    },
+    {
+      "ticker": "MSFT",
+      "timestamp": "2026-11-10T16:00:00+00:00",
+      "price": 404.299
+    },
+    {
+      "ticker": "MSFT",
+      "timestamp": "2026-11-11T16:00:00+00:00",
+      "price": 405.8082
+    },
+    {
+      "ticker": "MSFT",
+      "timestamp": "2026-11-12T16:00:00+00:00",
+      "price": 406.9472
+    },
+    {
+      "ticker": "MSFT",
+      "timestamp": "2026-11-13T16:00:00+00:00",
+      "price": 407.7018
+    },
+    {
+      "ticker": "MSFT",
+      "timestamp": "2026-11-16T16:00:00+00:00",
+      "price": 408.0686
+    },
+    {
+      "ticker": "MSFT",
+      "timestamp": "2026-11-17T16:00:00+00:00",
+      "price": 408.0548
+    },
+    {
+      "ticker": "MSFT",
+      "timestamp": "2026-11-18T16:00:00+00:00",
+      "price": 407.6783
+    },
+    {
+      "ticker": "MSFT",
+      "timestamp": "2026-11-19T16:00:00+00:00",
+      "price": 406.967
+    },
+    {
+      "ticker": "MSFT",
+      "timestamp": "2026-11-20T16:00:00+00:00",
+      "price": 405.958
+    },
+    {
+      "ticker": "MSFT",
+      "timestamp": "2026-11-23T16:00:00+00:00",
+      "price": 404.6966
+    },
+    {
+      "ticker": "MSFT",
+      "timestamp": "2026-11-24T16:00:00+00:00",
+      "price": 403.2354
+    },
+    {
+      "ticker": "MSFT",
+      "timestamp": "2026-11-25T16:00:00+00:00",
+      "price": 401.6321
+    },
+    {
+      "ticker": "MSFT",
+      "timestamp": "2026-11-26T16:00:00+00:00",
+      "price": 398.0
+    },
+    {
+      "ticker": "MSFT",
+      "timestamp": "2026-11-27T16:00:00+00:00",
+      "price": 400.0
+    },
+    {
+      "ticker": "GOOGL",
+      "timestamp": "2026-07-27T16:00:00+00:00",
+      "price": 133.7738
+    },
+    {
+      "ticker": "GOOGL",
+      "timestamp": "2026-07-28T16:00:00+00:00",
+      "price": 133.5812
+    },
+    {
+      "ticker": "GOOGL",
+      "timestamp": "2026-07-29T16:00:00+00:00",
+      "price": 133.2681
+    },
+    {
+      "ticker": "GOOGL",
+      "timestamp": "2026-07-30T16:00:00+00:00",
+      "price": 132.8498
+    },
+    {
+      "ticker": "GOOGL",
+      "timestamp": "2026-07-31T16:00:00+00:00",
+      "price": 132.3445
+    },
+    {
+      "ticker": "GOOGL",
+      "timestamp": "2026-08-03T16:00:00+00:00",
+      "price": 131.7726
+    },
+    {
+      "ticker": "GOOGL",
+      "timestamp": "2026-08-04T16:00:00+00:00",
+      "price": 131.1566
+    },
+    {
+      "ticker": "GOOGL",
+      "timestamp": "2026-08-05T16:00:00+00:00",
+      "price": 130.5201
+    },
+    {
+      "ticker": "GOOGL",
+      "timestamp": "2026-08-06T16:00:00+00:00",
+      "price": 129.8872
+    },
+    {
+      "ticker": "GOOGL",
+      "timestamp": "2026-08-07T16:00:00+00:00",
+      "price": 129.282
+    },
+    {
+      "ticker": "GOOGL",
+      "timestamp": "2026-08-10T16:00:00+00:00",
+      "price": 128.7278
+    },
+    {
+      "ticker": "GOOGL",
+      "timestamp": "2026-08-11T16:00:00+00:00",
+      "price": 128.2466
+    },
+    {
+      "ticker": "GOOGL",
+      "timestamp": "2026-08-12T16:00:00+00:00",
+      "price": 127.8582
+    },
+    {
+      "ticker": "GOOGL",
+      "timestamp": "2026-08-13T16:00:00+00:00",
+      "price": 127.58
+    },
+    {
+      "ticker": "GOOGL",
+      "timestamp": "2026-08-14T16:00:00+00:00",
+      "price": 127.426
+    },
+    {
+      "ticker": "GOOGL",
+      "timestamp": "2026-08-17T16:00:00+00:00",
+      "price": 127.4073
+    },
+    {
+      "ticker": "GOOGL",
+      "timestamp": "2026-08-18T16:00:00+00:00",
+      "price": 127.5308
+    },
+    {
+      "ticker": "GOOGL",
+      "timestamp": "2026-08-19T16:00:00+00:00",
+      "price": 127.7996
+    },
+    {
+      "ticker": "GOOGL",
+      "timestamp": "2026-08-20T16:00:00+00:00",
+      "price": 128.2128
+    },
+    {
+      "ticker": "GOOGL",
+      "timestamp": "2026-08-21T16:00:00+00:00",
+      "price": 128.7656
+    },
+    {
+      "ticker": "GOOGL",
+      "timestamp": "2026-08-24T16:00:00+00:00",
+      "price": 129.4491
+    },
+    {
+      "ticker": "GOOGL",
+      "timestamp": "2026-08-25T16:00:00+00:00",
+      "price": 130.251
+    },
+    {
+      "ticker": "GOOGL",
+      "timestamp": "2026-08-26T16:00:00+00:00",
+      "price": 131.1555
+    },
+    {
+      "ticker": "GOOGL",
+      "timestamp": "2026-08-27T16:00:00+00:00",
+      "price": 132.1441
+    },
+    {
+      "ticker": "GOOGL",
+      "timestamp": "2026-08-28T16:00:00+00:00",
+      "price": 133.196
+    },
+    {
+      "ticker": "GOOGL",
+      "timestamp": "2026-08-31T16:00:00+00:00",
+      "price": 134.2885
+    },
+    {
+      "ticker": "GOOGL",
+      "timestamp": "2026-09-01T16:00:00+00:00",
+      "price": 135.398
+    },
+    {
+      "ticker": "GOOGL",
+      "timestamp": "2026-09-02T16:00:00+00:00",
+      "price": 136.5002
+    },
+    {
+      "ticker": "GOOGL",
+      "timestamp": "2026-09-03T16:00:00+00:00",
+      "price": 137.571
+    },
+    {
+      "ticker": "GOOGL",
+      "timestamp": "2026-09-04T16:00:00+00:00",
+      "price": 138.5875
+    },
+    {
+      "ticker": "GOOGL",
+      "timestamp": "2026-09-07T16:00:00+00:00",
+      "price": 139.5278
+    },
+    {
+      "ticker": "GOOGL",
+      "timestamp": "2026-09-08T16:00:00+00:00",
+      "price": 140.3726
+    },
+    {
+      "ticker": "GOOGL",
+      "timestamp": "2026-09-09T16:00:00+00:00",
+      "price": 141.1049
+    },
+    {
+      "ticker": "GOOGL",
+      "timestamp": "2026-09-10T16:00:00+00:00",
+      "price": 141.711
+    },
+    {
+      "ticker": "GOOGL",
+      "timestamp": "2026-09-11T16:00:00+00:00",
+      "price": 142.1806
+    },
+    {
+      "ticker": "GOOGL",
+      "timestamp": "2026-09-14T16:00:00+00:00",
+      "price": 142.5073
+    },
+    {
+      "ticker": "GOOGL",
+      "timestamp": "2026-09-15T16:00:00+00:00",
+      "price": 142.6885
+    },
+    {
+      "ticker": "GOOGL",
+      "timestamp": "2026-09-16T16:00:00+00:00",
+      "price": 142.7258
+    },
+    {
+      "ticker": "GOOGL",
+      "timestamp": "2026-09-17T16:00:00+00:00",
+      "price": 142.6246
+    },
+    {
+      "ticker": "GOOGL",
+      "timestamp": "2026-09-18T16:00:00+00:00",
+      "price": 142.3943
+    },
+    {
+      "ticker": "GOOGL",
+      "timestamp": "2026-09-21T16:00:00+00:00",
+      "price": 142.0478
+    },
+    {
+      "ticker": "GOOGL",
+      "timestamp": "2026-09-22T16:00:00+00:00",
+      "price": 141.6014
+    },
+    {
+      "ticker": "GOOGL",
+      "timestamp": "2026-09-23T16:00:00+00:00",
+      "price": 141.0737
+    },
+    {
+      "ticker": "GOOGL",
+      "timestamp": "2026-09-24T16:00:00+00:00",
+      "price": 140.4862
+    },
+    {
+      "ticker": "GOOGL",
+      "timestamp": "2026-09-25T16:00:00+00:00",
+      "price": 139.8614
+    },
+    {
+      "ticker": "GOOGL",
+      "timestamp": "2026-09-28T16:00:00+00:00",
+      "price": 139.2234
+    },
+    {
+      "ticker": "GOOGL",
+      "timestamp": "2026-09-29T16:00:00+00:00",
+      "price": 138.5964
+    },
+    {
+      "ticker": "GOOGL",
+      "timestamp": "2026-09-30T16:00:00+00:00",
+      "price": 138.0041
+    },
+    {
+      "ticker": "GOOGL",
+      "timestamp": "2026-10-01T16:00:00+00:00",
+      "price": 137.4697
+    },
+    {
+      "ticker": "GOOGL",
+      "timestamp": "2026-10-02T16:00:00+00:00",
+      "price": 137.0145
+    },
+    {
+      "ticker": "GOOGL",
+      "timestamp": "2026-10-05T16:00:00+00:00",
+      "price": 136.6575
+    },
+    {
+      "ticker": "GOOGL",
+      "timestamp": "2026-10-06T16:00:00+00:00",
+      "price": 136.4153
+    },
+    {
+      "ticker": "GOOGL",
+      "timestamp": "2026-10-07T16:00:00+00:00",
+      "price": 136.3011
+    },
+    {
+      "ticker": "GOOGL",
+      "timestamp": "2026-10-08T16:00:00+00:00",
+      "price": 136.3246
+    },
+    {
+      "ticker": "GOOGL",
+      "timestamp": "2026-10-09T16:00:00+00:00",
+      "price": 136.4916
+    },
+    {
+      "ticker": "GOOGL",
+      "timestamp": "2026-10-12T16:00:00+00:00",
+      "price": 136.8042
+    },
+    {
+      "ticker": "GOOGL",
+      "timestamp": "2026-10-13T16:00:00+00:00",
+      "price": 137.2601
+    },
+    {
+      "ticker": "GOOGL",
+      "timestamp": "2026-10-14T16:00:00+00:00",
+      "price": 137.8533
+    },
+    {
+      "ticker": "GOOGL",
+      "timestamp": "2026-10-15T16:00:00+00:00",
+      "price": 138.5739
+    },
+    {
+      "ticker": "GOOGL",
+      "timestamp": "2026-10-16T16:00:00+00:00",
+      "price": 139.4084
+    },
+    {
+      "ticker": "GOOGL",
+      "timestamp": "2026-10-19T16:00:00+00:00",
+      "price": 140.3403
+    },
+    {
+      "ticker": "GOOGL",
+      "timestamp": "2026-10-20T16:00:00+00:00",
+      "price": 141.3502
+    },
+    {
+      "ticker": "GOOGL",
+      "timestamp": "2026-10-21T16:00:00+00:00",
+      "price": 142.4168
+    },
+    {
+      "ticker": "GOOGL",
+      "timestamp": "2026-10-22T16:00:00+00:00",
+      "price": 143.517
+    },
+    {
+      "ticker": "GOOGL",
+      "timestamp": "2026-10-23T16:00:00+00:00",
+      "price": 144.6268
+    },
+    {
+      "ticker": "GOOGL",
+      "timestamp": "2026-10-26T16:00:00+00:00",
+      "price": 145.722
+    },
+    {
+      "ticker": "GOOGL",
+      "timestamp": "2026-10-27T16:00:00+00:00",
+      "price": 146.7789
+    },
+    {
+      "ticker": "GOOGL",
+      "timestamp": "2026-10-28T16:00:00+00:00",
+      "price": 147.7746
+    },
+    {
+      "ticker": "GOOGL",
+      "timestamp": "2026-10-29T16:00:00+00:00",
+      "price": 148.6882
+    },
+    {
+      "ticker": "GOOGL",
+      "timestamp": "2026-10-30T16:00:00+00:00",
+      "price": 149.5008
+    },
+    {
+      "ticker": "GOOGL",
+      "timestamp": "2026-11-02T16:00:00+00:00",
+      "price": 150.1964
+    },
+    {
+      "ticker": "GOOGL",
+      "timestamp": "2026-11-03T16:00:00+00:00",
+      "price": 150.7623
+    },
+    {
+      "ticker": "GOOGL",
+      "timestamp": "2026-11-04T16:00:00+00:00",
+      "price": 151.1895
+    },
+    {
+      "ticker": "GOOGL",
+      "timestamp": "2026-11-05T16:00:00+00:00",
+      "price": 151.4724
+    },
+    {
+      "ticker": "GOOGL",
+      "timestamp": "2026-11-06T16:00:00+00:00",
+      "price": 151.61
+    },
+    {
+      "ticker": "GOOGL",
+      "timestamp": "2026-11-09T16:00:00+00:00",
+      "price": 151.6048
+    },
+    {
+      "ticker": "GOOGL",
+      "timestamp": "2026-11-10T16:00:00+00:00",
+      "price": 151.4636
+    },
+    {
+      "ticker": "GOOGL",
+      "timestamp": "2026-11-11T16:00:00+00:00",
+      "price": 151.1969
+    },
+    {
+      "ticker": "GOOGL",
+      "timestamp": "2026-11-12T16:00:00+00:00",
+      "price": 150.8185
+    },
+    {
+      "ticker": "GOOGL",
+      "timestamp": "2026-11-13T16:00:00+00:00",
+      "price": 150.3455
+    },
+    {
+      "ticker": "GOOGL",
+      "timestamp": "2026-11-16T16:00:00+00:00",
+      "price": 149.7975
+    },
+    {
+      "ticker": "GOOGL",
+      "timestamp": "2026-11-17T16:00:00+00:00",
+      "price": 149.1963
+    },
+    {
+      "ticker": "GOOGL",
+      "timestamp": "2026-11-18T16:00:00+00:00",
+      "price": 148.5651
+    },
+    {
+      "ticker": "GOOGL",
+      "timestamp": "2026-11-19T16:00:00+00:00",
+      "price": 147.9278
+    },
+    {
+      "ticker": "GOOGL",
+      "timestamp": "2026-11-20T16:00:00+00:00",
+      "price": 147.3087
+    },
+    {
+      "ticker": "GOOGL",
+      "timestamp": "2026-11-23T16:00:00+00:00",
+      "price": 146.7316
+    },
+    {
+      "ticker": "GOOGL",
+      "timestamp": "2026-11-24T16:00:00+00:00",
+      "price": 146.2188
+    },
+    {
+      "ticker": "GOOGL",
+      "timestamp": "2026-11-25T16:00:00+00:00",
+      "price": 145.7912
+    },
+    {
+      "ticker": "GOOGL",
+      "timestamp": "2026-11-26T16:00:00+00:00",
+      "price": 148.0
+    },
+    {
+      "ticker": "GOOGL",
+      "timestamp": "2026-11-27T16:00:00+00:00",
+      "price": 150.0
+    },
+    {
+      "ticker": "AMZN",
+      "timestamp": "2026-07-27T16:00:00+00:00",
+      "price": 155.6891
+    },
+    {
+      "ticker": "AMZN",
+      "timestamp": "2026-07-28T16:00:00+00:00",
+      "price": 154.9252
+    },
+    {
+      "ticker": "AMZN",
+      "timestamp": "2026-07-29T16:00:00+00:00",
+      "price": 154.1657
+    },
+    {
+      "ticker": "AMZN",
+      "timestamp": "2026-07-30T16:00:00+00:00",
+      "price": 153.4395
+    },
+    {
+      "ticker": "AMZN",
+      "timestamp": "2026-07-31T16:00:00+00:00",
+      "price": 152.7745
+    },
+    {
+      "ticker": "AMZN",
+      "timestamp": "2026-08-03T16:00:00+00:00",
+      "price": 152.1971
+    },
+    {
+      "ticker": "AMZN",
+      "timestamp": "2026-08-04T16:00:00+00:00",
+      "price": 151.731
+    },
+    {
+      "ticker": "AMZN",
+      "timestamp": "2026-08-05T16:00:00+00:00",
+      "price": 151.3971
+    },
+    {
+      "ticker": "AMZN",
+      "timestamp": "2026-08-06T16:00:00+00:00",
+      "price": 151.2124
+    },
+    {
+      "ticker": "AMZN",
+      "timestamp": "2026-08-07T16:00:00+00:00",
+      "price": 151.1899
+    },
+    {
+      "ticker": "AMZN",
+      "timestamp": "2026-08-10T16:00:00+00:00",
+      "price": 151.338
+    },
+    {
+      "ticker": "AMZN",
+      "timestamp": "2026-08-11T16:00:00+00:00",
+      "price": 151.6606
+    },
+    {
+      "ticker": "AMZN",
+      "timestamp": "2026-08-12T16:00:00+00:00",
+      "price": 152.1565
+    },
+    {
+      "ticker": "AMZN",
+      "timestamp": "2026-08-13T16:00:00+00:00",
+      "price": 152.8199
+    },
+    {
+      "ticker": "AMZN",
+      "timestamp": "2026-08-14T16:00:00+00:00",
+      "price": 153.6401
+    },
+    {
+      "ticker": "AMZN",
+      "timestamp": "2026-08-17T16:00:00+00:00",
+      "price": 154.6023
+    },
+    {
+      "ticker": "AMZN",
+      "timestamp": "2026-08-18T16:00:00+00:00",
+      "price": 155.6877
+    },
+    {
+      "ticker": "AMZN",
+      "timestamp": "2026-08-19T16:00:00+00:00",
+      "price": 156.874
+    },
+    {
+      "ticker": "AMZN",
+      "timestamp": "2026-08-20T16:00:00+00:00",
+      "price": 158.1363
+    },
+    {
+      "ticker": "AMZN",
+      "timestamp": "2026-08-21T16:00:00+00:00",
+      "price": 159.4474
+    },
+    {
+      "ticker": "AMZN",
+      "timestamp": "2026-08-24T16:00:00+00:00",
+      "price": 160.7787
+    },
+    {
+      "ticker": "AMZN",
+      "timestamp": "2026-08-25T16:00:00+00:00",
+      "price": 162.1013
+    },
+    {
+      "ticker": "AMZN",
+      "timestamp": "2026-08-26T16:00:00+00:00",
+      "price": 163.3864
+    },
+    {
+      "ticker": "AMZN",
+      "timestamp": "2026-08-27T16:00:00+00:00",
+      "price": 164.6061
+    },
+    {
+      "ticker": "AMZN",
+      "timestamp": "2026-08-28T16:00:00+00:00",
+      "price": 165.7345
+    },
+    {
+      "ticker": "AMZN",
+      "timestamp": "2026-08-31T16:00:00+00:00",
+      "price": 166.7483
+    },
+    {
+      "ticker": "AMZN",
+      "timestamp": "2026-09-01T16:00:00+00:00",
+      "price": 167.627
+    },
+    {
+      "ticker": "AMZN",
+      "timestamp": "2026-09-02T16:00:00+00:00",
+      "price": 168.3543
+    },
+    {
+      "ticker": "AMZN",
+      "timestamp": "2026-09-03T16:00:00+00:00",
+      "price": 168.9179
+    },
+    {
+      "ticker": "AMZN",
+      "timestamp": "2026-09-04T16:00:00+00:00",
+      "price": 169.3099
+    },
+    {
+      "ticker": "AMZN",
+      "timestamp": "2026-09-07T16:00:00+00:00",
+      "price": 169.5273
+    },
+    {
+      "ticker": "AMZN",
+      "timestamp": "2026-09-08T16:00:00+00:00",
+      "price": 169.572
+    },
+    {
+      "ticker": "AMZN",
+      "timestamp": "2026-09-09T16:00:00+00:00",
+      "price": 169.4506
+    },
+    {
+      "ticker": "AMZN",
+      "timestamp": "2026-09-10T16:00:00+00:00",
+      "price": 169.1743
+    },
+    {
+      "ticker": "AMZN",
+      "timestamp": "2026-09-11T16:00:00+00:00",
+      "price": 168.7585
+    },
+    {
+      "ticker": "AMZN",
+      "timestamp": "2026-09-14T16:00:00+00:00",
+      "price": 168.2227
+    },
+    {
+      "ticker": "AMZN",
+      "timestamp": "2026-09-15T16:00:00+00:00",
+      "price": 167.5896
+    },
+    {
+      "ticker": "AMZN",
+      "timestamp": "2026-09-16T16:00:00+00:00",
+      "price": 166.8845
+    },
+    {
+      "ticker": "AMZN",
+      "timestamp": "2026-09-17T16:00:00+00:00",
+      "price": 166.1348
+    },
+    {
+      "ticker": "AMZN",
+      "timestamp": "2026-09-18T16:00:00+00:00",
+      "price": 165.3692
+    },
+    {
+      "ticker": "AMZN",
+      "timestamp": "2026-09-21T16:00:00+00:00",
+      "price": 164.6168
+    },
+    {
+      "ticker": "AMZN",
+      "timestamp": "2026-09-22T16:00:00+00:00",
+      "price": 163.9061
+    },
+    {
+      "ticker": "AMZN",
+      "timestamp": "2026-09-23T16:00:00+00:00",
+      "price": 163.2648
+    },
+    {
+      "ticker": "AMZN",
+      "timestamp": "2026-09-24T16:00:00+00:00",
+      "price": 162.7185
+    },
+    {
+      "ticker": "AMZN",
+      "timestamp": "2026-09-25T16:00:00+00:00",
+      "price": 162.2901
+    },
+    {
+      "ticker": "AMZN",
+      "timestamp": "2026-09-28T16:00:00+00:00",
+      "price": 161.9995
+    },
+    {
+      "ticker": "AMZN",
+      "timestamp": "2026-09-29T16:00:00+00:00",
+      "price": 161.8624
+    },
+    {
+      "ticker": "AMZN",
+      "timestamp": "2026-09-30T16:00:00+00:00",
+      "price": 161.8906
+    },
+    {
+      "ticker": "AMZN",
+      "timestamp": "2026-10-01T16:00:00+00:00",
+      "price": 162.0911
+    },
+    {
+      "ticker": "AMZN",
+      "timestamp": "2026-10-02T16:00:00+00:00",
+      "price": 162.4661
+    },
+    {
+      "ticker": "AMZN",
+      "timestamp": "2026-10-05T16:00:00+00:00",
+      "price": 163.0133
+    },
+    {
+      "ticker": "AMZN",
+      "timestamp": "2026-10-06T16:00:00+00:00",
+      "price": 163.7251
+    },
+    {
+      "ticker": "AMZN",
+      "timestamp": "2026-10-07T16:00:00+00:00",
+      "price": 164.5898
+    },
+    {
+      "ticker": "AMZN",
+      "timestamp": "2026-10-08T16:00:00+00:00",
+      "price": 165.5912
+    },
+    {
+      "ticker": "AMZN",
+      "timestamp": "2026-10-09T16:00:00+00:00",
+      "price": 166.7095
+    },
+    {
+      "ticker": "AMZN",
+      "timestamp": "2026-10-12T16:00:00+00:00",
+      "price": 167.9214
+    },
+    {
+      "ticker": "AMZN",
+      "timestamp": "2026-10-13T16:00:00+00:00",
+      "price": 169.2013
+    },
+    {
+      "ticker": "AMZN",
+      "timestamp": "2026-10-14T16:00:00+00:00",
+      "price": 170.5215
+    },
+    {
+      "ticker": "AMZN",
+      "timestamp": "2026-10-15T16:00:00+00:00",
+      "price": 171.8533
+    },
+    {
+      "ticker": "AMZN",
+      "timestamp": "2026-10-16T16:00:00+00:00",
+      "price": 173.1676
+    },
+    {
+      "ticker": "AMZN",
+      "timestamp": "2026-10-19T16:00:00+00:00",
+      "price": 174.4358
+    },
+    {
+      "ticker": "AMZN",
+      "timestamp": "2026-10-20T16:00:00+00:00",
+      "price": 175.6307
+    },
+    {
+      "ticker": "AMZN",
+      "timestamp": "2026-10-21T16:00:00+00:00",
+      "price": 176.727
+    },
+    {
+      "ticker": "AMZN",
+      "timestamp": "2026-10-22T16:00:00+00:00",
+      "price": 177.702
+    },
+    {
+      "ticker": "AMZN",
+      "timestamp": "2026-10-23T16:00:00+00:00",
+      "price": 178.5368
+    },
+    {
+      "ticker": "AMZN",
+      "timestamp": "2026-10-26T16:00:00+00:00",
+      "price": 179.2159
+    },
+    {
+      "ticker": "AMZN",
+      "timestamp": "2026-10-27T16:00:00+00:00",
+      "price": 179.7285
+    },
+    {
+      "ticker": "AMZN",
+      "timestamp": "2026-10-28T16:00:00+00:00",
+      "price": 180.068
+    },
+    {
+      "ticker": "AMZN",
+      "timestamp": "2026-10-29T16:00:00+00:00",
+      "price": 180.2331
+    },
+    {
+      "ticker": "AMZN",
+      "timestamp": "2026-10-30T16:00:00+00:00",
+      "price": 180.2269
+    },
+    {
+      "ticker": "AMZN",
+      "timestamp": "2026-11-02T16:00:00+00:00",
+      "price": 180.0575
+    },
+    {
+      "ticker": "AMZN",
+      "timestamp": "2026-11-03T16:00:00+00:00",
+      "price": 179.7374
+    },
+    {
+      "ticker": "AMZN",
+      "timestamp": "2026-11-04T16:00:00+00:00",
+      "price": 179.2833
+    },
+    {
+      "ticker": "AMZN",
+      "timestamp": "2026-11-05T16:00:00+00:00",
+      "price": 178.7157
+    },
+    {
+      "ticker": "AMZN",
+      "timestamp": "2026-11-06T16:00:00+00:00",
+      "price": 178.0582
+    },
+    {
+      "ticker": "AMZN",
+      "timestamp": "2026-11-09T16:00:00+00:00",
+      "price": 177.3367
+    },
+    {
+      "ticker": "AMZN",
+      "timestamp": "2026-11-10T16:00:00+00:00",
+      "price": 176.5792
+    },
+    {
+      "ticker": "AMZN",
+      "timestamp": "2026-11-11T16:00:00+00:00",
+      "price": 175.8145
+    },
+    {
+      "ticker": "AMZN",
+      "timestamp": "2026-11-12T16:00:00+00:00",
+      "price": 175.0716
+    },
+    {
+      "ticker": "AMZN",
+      "timestamp": "2026-11-13T16:00:00+00:00",
+      "price": 174.379
+    },
+    {
+      "ticker": "AMZN",
+      "timestamp": "2026-11-16T16:00:00+00:00",
+      "price": 173.7637
+    },
+    {
+      "ticker": "AMZN",
+      "timestamp": "2026-11-17T16:00:00+00:00",
+      "price": 173.2506
+    },
+    {
+      "ticker": "AMZN",
+      "timestamp": "2026-11-18T16:00:00+00:00",
+      "price": 172.8618
+    },
+    {
+      "ticker": "AMZN",
+      "timestamp": "2026-11-19T16:00:00+00:00",
+      "price": 172.6158
+    },
+    {
+      "ticker": "AMZN",
+      "timestamp": "2026-11-20T16:00:00+00:00",
+      "price": 172.5275
+    },
+    {
+      "ticker": "AMZN",
+      "timestamp": "2026-11-23T16:00:00+00:00",
+      "price": 172.607
+    },
+    {
+      "ticker": "AMZN",
+      "timestamp": "2026-11-24T16:00:00+00:00",
+      "price": 172.8599
+    },
+    {
+      "ticker": "AMZN",
+      "timestamp": "2026-11-25T16:00:00+00:00",
+      "price": 173.2873
+    },
+    {
+      "ticker": "AMZN",
+      "timestamp": "2026-11-26T16:00:00+00:00",
+      "price": 178.0
+    },
+    {
+      "ticker": "AMZN",
+      "timestamp": "2026-11-27T16:00:00+00:00",
+      "price": 180.0
+    },
+    {
+      "ticker": "TSLA",
+      "timestamp": "2026-07-27T16:00:00+00:00",
+      "price": 208.378
+    },
+    {
+      "ticker": "TSLA",
+      "timestamp": "2026-07-28T16:00:00+00:00",
+      "price": 207.9142
+    },
+    {
+      "ticker": "TSLA",
+      "timestamp": "2026-07-29T16:00:00+00:00",
+      "price": 207.6576
+    },
+    {
+      "ticker": "TSLA",
+      "timestamp": "2026-07-30T16:00:00+00:00",
+      "price": 207.6264
+    },
+    {
+      "ticker": "TSLA",
+      "timestamp": "2026-07-31T16:00:00+00:00",
+      "price": 207.8322
+    },
+    {
+      "ticker": "TSLA",
+      "timestamp": "2026-08-03T16:00:00+00:00",
+      "price": 208.2802
+    },
+    {
+      "ticker": "TSLA",
+      "timestamp": "2026-08-04T16:00:00+00:00",
+      "price": 208.969
+    },
+    {
+      "ticker": "TSLA",
+      "timestamp": "2026-08-05T16:00:00+00:00",
+      "price": 209.8902
+    },
+    {
+      "ticker": "TSLA",
+      "timestamp": "2026-08-06T16:00:00+00:00",
+      "price": 211.0294
+    },
+    {
+      "ticker": "TSLA",
+      "timestamp": "2026-08-07T16:00:00+00:00",
+      "price": 212.3658
+    },
+    {
+      "ticker": "TSLA",
+      "timestamp": "2026-08-10T16:00:00+00:00",
+      "price": 213.8733
+    },
+    {
+      "ticker": "TSLA",
+      "timestamp": "2026-08-11T16:00:00+00:00",
+      "price": 215.5211
+    },
+    {
+      "ticker": "TSLA",
+      "timestamp": "2026-08-12T16:00:00+00:00",
+      "price": 217.2742
+    },
+    {
+      "ticker": "TSLA",
+      "timestamp": "2026-08-13T16:00:00+00:00",
+      "price": 219.0951
+    },
+    {
+      "ticker": "TSLA",
+      "timestamp": "2026-08-14T16:00:00+00:00",
+      "price": 220.9442
+    },
+    {
+      "ticker": "TSLA",
+      "timestamp": "2026-08-17T16:00:00+00:00",
+      "price": 222.7812
+    },
+    {
+      "ticker": "TSLA",
+      "timestamp": "2026-08-18T16:00:00+00:00",
+      "price": 224.566
+    },
+    {
+      "ticker": "TSLA",
+      "timestamp": "2026-08-19T16:00:00+00:00",
+      "price": 226.26
+    },
+    {
+      "ticker": "TSLA",
+      "timestamp": "2026-08-20T16:00:00+00:00",
+      "price": 227.8273
+    },
+    {
+      "ticker": "TSLA",
+      "timestamp": "2026-08-21T16:00:00+00:00",
+      "price": 229.2352
+    },
+    {
+      "ticker": "TSLA",
+      "timestamp": "2026-08-24T16:00:00+00:00",
+      "price": 230.4558
+    },
+    {
+      "ticker": "TSLA",
+      "timestamp": "2026-08-25T16:00:00+00:00",
+      "price": 231.4659
+    },
+    {
+      "ticker": "TSLA",
+      "timestamp": "2026-08-26T16:00:00+00:00",
+      "price": 232.2486
+    },
+    {
+      "ticker": "TSLA",
+      "timestamp": "2026-08-27T16:00:00+00:00",
+      "price": 232.7931
+    },
+    {
+      "ticker": "TSLA",
+      "timestamp": "2026-08-28T16:00:00+00:00",
+      "price": 233.0951
+    },
+    {
+      "ticker": "TSLA",
+      "timestamp": "2026-08-31T16:00:00+00:00",
+      "price": 233.1572
+    },
+    {
+      "ticker": "TSLA",
+      "timestamp": "2026-09-01T16:00:00+00:00",
+      "price": 232.9885
+    },
+    {
+      "ticker": "TSLA",
+      "timestamp": "2026-09-02T16:00:00+00:00",
+      "price": 232.6047
+    },
+    {
+      "ticker": "TSLA",
+      "timestamp": "2026-09-03T16:00:00+00:00",
+      "price": 232.0273
+    },
+    {
+      "ticker": "TSLA",
+      "timestamp": "2026-09-04T16:00:00+00:00",
+      "price": 231.2832
+    },
+    {
+      "ticker": "TSLA",
+      "timestamp": "2026-09-07T16:00:00+00:00",
+      "price": 230.4038
+    },
+    {
+      "ticker": "TSLA",
+      "timestamp": "2026-09-08T16:00:00+00:00",
+      "price": 229.4245
+    },
+    {
+      "ticker": "TSLA",
+      "timestamp": "2026-09-09T16:00:00+00:00",
+      "price": 228.3833
+    },
+    {
+      "ticker": "TSLA",
+      "timestamp": "2026-09-10T16:00:00+00:00",
+      "price": 227.32
+    },
+    {
+      "ticker": "TSLA",
+      "timestamp": "2026-09-11T16:00:00+00:00",
+      "price": 226.2748
+    },
+    {
+      "ticker": "TSLA",
+      "timestamp": "2026-09-14T16:00:00+00:00",
+      "price": 225.2878
+    },
+    {
+      "ticker": "TSLA",
+      "timestamp": "2026-09-15T16:00:00+00:00",
+      "price": 224.3971
+    },
+    {
+      "ticker": "TSLA",
+      "timestamp": "2026-09-16T16:00:00+00:00",
+      "price": 223.6383
+    },
+    {
+      "ticker": "TSLA",
+      "timestamp": "2026-09-17T16:00:00+00:00",
+      "price": 223.0434
+    },
+    {
+      "ticker": "TSLA",
+      "timestamp": "2026-09-18T16:00:00+00:00",
+      "price": 222.6397
+    },
+    {
+      "ticker": "TSLA",
+      "timestamp": "2026-09-21T16:00:00+00:00",
+      "price": 222.4494
+    },
+    {
+      "ticker": "TSLA",
+      "timestamp": "2026-09-22T16:00:00+00:00",
+      "price": 222.4885
+    },
+    {
+      "ticker": "TSLA",
+      "timestamp": "2026-09-23T16:00:00+00:00",
+      "price": 222.7669
+    },
+    {
+      "ticker": "TSLA",
+      "timestamp": "2026-09-24T16:00:00+00:00",
+      "price": 223.2879
+    },
+    {
+      "ticker": "TSLA",
+      "timestamp": "2026-09-25T16:00:00+00:00",
+      "price": 224.0477
+    },
+    {
+      "ticker": "TSLA",
+      "timestamp": "2026-09-28T16:00:00+00:00",
+      "price": 225.0364
+    },
+    {
+      "ticker": "TSLA",
+      "timestamp": "2026-09-29T16:00:00+00:00",
+      "price": 226.2374
+    },
+    {
+      "ticker": "TSLA",
+      "timestamp": "2026-09-30T16:00:00+00:00",
+      "price": 227.6283
+    },
+    {
+      "ticker": "TSLA",
+      "timestamp": "2026-10-01T16:00:00+00:00",
+      "price": 229.1814
+    },
+    {
+      "ticker": "TSLA",
+      "timestamp": "2026-10-02T16:00:00+00:00",
+      "price": 230.8646
+    },
+    {
+      "ticker": "TSLA",
+      "timestamp": "2026-10-05T16:00:00+00:00",
+      "price": 232.6423
+    },
+    {
+      "ticker": "TSLA",
+      "timestamp": "2026-10-06T16:00:00+00:00",
+      "price": 234.4759
+    },
+    {
+      "ticker": "TSLA",
+      "timestamp": "2026-10-07T16:00:00+00:00",
+      "price": 236.3256
+    },
+    {
+      "ticker": "TSLA",
+      "timestamp": "2026-10-08T16:00:00+00:00",
+      "price": 238.151
+    },
+    {
+      "ticker": "TSLA",
+      "timestamp": "2026-10-09T16:00:00+00:00",
+      "price": 239.9124
+    },
+    {
+      "ticker": "TSLA",
+      "timestamp": "2026-10-12T16:00:00+00:00",
+      "price": 241.572
+    },
+    {
+      "ticker": "TSLA",
+      "timestamp": "2026-10-13T16:00:00+00:00",
+      "price": 243.0945
+    },
+    {
+      "ticker": "TSLA",
+      "timestamp": "2026-10-14T16:00:00+00:00",
+      "price": 244.4488
+    },
+    {
+      "ticker": "TSLA",
+      "timestamp": "2026-10-15T16:00:00+00:00",
+      "price": 245.6082
+    },
+    {
+      "ticker": "TSLA",
+      "timestamp": "2026-10-16T16:00:00+00:00",
+      "price": 246.5515
+    },
+    {
+      "ticker": "TSLA",
+      "timestamp": "2026-10-19T16:00:00+00:00",
+      "price": 247.2633
+    },
+    {
+      "ticker": "TSLA",
+      "timestamp": "2026-10-20T16:00:00+00:00",
+      "price": 247.735
+    },
+    {
+      "ticker": "TSLA",
+      "timestamp": "2026-10-21T16:00:00+00:00",
+      "price": 247.9642
+    },
+    {
+      "ticker": "TSLA",
+      "timestamp": "2026-10-22T16:00:00+00:00",
+      "price": 247.9556
+    },
+    {
+      "ticker": "TSLA",
+      "timestamp": "2026-10-23T16:00:00+00:00",
+      "price": 247.7203
+    },
+    {
+      "ticker": "TSLA",
+      "timestamp": "2026-10-26T16:00:00+00:00",
+      "price": 247.2757
+    },
+    {
+      "ticker": "TSLA",
+      "timestamp": "2026-10-27T16:00:00+00:00",
+      "price": 246.6451
+    },
+    {
+      "ticker": "TSLA",
+      "timestamp": "2026-10-28T16:00:00+00:00",
+      "price": 245.8567
+    },
+    {
+      "ticker": "TSLA",
+      "timestamp": "2026-10-29T16:00:00+00:00",
+      "price": 244.9434
+    },
+    {
+      "ticker": "TSLA",
+      "timestamp": "2026-10-30T16:00:00+00:00",
+      "price": 243.9414
+    },
+    {
+      "ticker": "TSLA",
+      "timestamp": "2026-11-02T16:00:00+00:00",
+      "price": 242.8893
+    },
+    {
+      "ticker": "TSLA",
+      "timestamp": "2026-11-03T16:00:00+00:00",
+      "price": 241.8272
+    },
+    {
+      "ticker": "TSLA",
+      "timestamp": "2026-11-04T16:00:00+00:00",
+      "price": 240.7955
+    },
+    {
+      "ticker": "TSLA",
+      "timestamp": "2026-11-05T16:00:00+00:00",
+      "price": 239.8335
+    },
+    {
+      "ticker": "TSLA",
+      "timestamp": "2026-11-06T16:00:00+00:00",
+      "price": 238.9789
+    },
+    {
+      "ticker": "TSLA",
+      "timestamp": "2026-11-09T16:00:00+00:00",
+      "price": 238.2663
+    },
+    {
+      "ticker": "TSLA",
+      "timestamp": "2026-11-10T16:00:00+00:00",
+      "price": 237.7262
+    },
+    {
+      "ticker": "TSLA",
+      "timestamp": "2026-11-11T16:00:00+00:00",
+      "price": 237.3847
+    },
+    {
+      "ticker": "TSLA",
+      "timestamp": "2026-11-12T16:00:00+00:00",
+      "price": 237.2619
+    },
+    {
+      "ticker": "TSLA",
+      "timestamp": "2026-11-13T16:00:00+00:00",
+      "price": 237.3723
+    },
+    {
+      "ticker": "TSLA",
+      "timestamp": "2026-11-16T16:00:00+00:00",
+      "price": 237.7237
+    },
+    {
+      "ticker": "TSLA",
+      "timestamp": "2026-11-17T16:00:00+00:00",
+      "price": 238.3172
+    },
+    {
+      "ticker": "TSLA",
+      "timestamp": "2026-11-18T16:00:00+00:00",
+      "price": 239.1473
+    },
+    {
+      "ticker": "TSLA",
+      "timestamp": "2026-11-19T16:00:00+00:00",
+      "price": 240.2019
+    },
+    {
+      "ticker": "TSLA",
+      "timestamp": "2026-11-20T16:00:00+00:00",
+      "price": 241.4626
+    },
+    {
+      "ticker": "TSLA",
+      "timestamp": "2026-11-23T16:00:00+00:00",
+      "price": 242.9054
+    },
+    {
+      "ticker": "TSLA",
+      "timestamp": "2026-11-24T16:00:00+00:00",
+      "price": 244.5012
+    },
+    {
+      "ticker": "TSLA",
+      "timestamp": "2026-11-25T16:00:00+00:00",
+      "price": 246.2168
+    },
+    {
+      "ticker": "TSLA",
+      "timestamp": "2026-11-26T16:00:00+00:00",
+      "price": 248.0
+    },
+    {
+      "ticker": "TSLA",
+      "timestamp": "2026-11-27T16:00:00+00:00",
+      "price": 250.0
+    },
+    {
+      "ticker": "NVDA",
+      "timestamp": "2026-07-27T16:00:00+00:00",
+      "price": 99.1725
+    },
+    {
+      "ticker": "NVDA",
+      "timestamp": "2026-07-28T16:00:00+00:00",
+      "price": 99.6147
+    },
+    {
+      "ticker": "NVDA",
+      "timestamp": "2026-07-29T16:00:00+00:00",
+      "price": 100.1615
+    },
+    {
+      "ticker": "NVDA",
+      "timestamp": "2026-07-30T16:00:00+00:00",
+      "price": 100.803
+    },
+    {
+      "ticker": "NVDA",
+      "timestamp": "2026-07-31T16:00:00+00:00",
+      "price": 101.5266
+    },
+    {
+      "ticker": "NVDA",
+      "timestamp": "2026-08-03T16:00:00+00:00",
+      "price": 102.3175
+    },
+    {
+      "ticker": "NVDA",
+      "timestamp": "2026-08-04T16:00:00+00:00",
+      "price": 103.159
+    },
+    {
+      "ticker": "NVDA",
+      "timestamp": "2026-08-05T16:00:00+00:00",
+      "price": 104.0331
+    },
+    {
+      "ticker": "NVDA",
+      "timestamp": "2026-08-06T16:00:00+00:00",
+      "price": 104.9206
+    },
+    {
+      "ticker": "NVDA",
+      "timestamp": "2026-08-07T16:00:00+00:00",
+      "price": 105.8024
+    },
+    {
+      "ticker": "NVDA",
+      "timestamp": "2026-08-10T16:00:00+00:00",
+      "price": 106.6591
+    },
+    {
+      "ticker": "NVDA",
+      "timestamp": "2026-08-11T16:00:00+00:00",
+      "price": 107.4722
+    },
+    {
+      "ticker": "NVDA",
+      "timestamp": "2026-08-12T16:00:00+00:00",
+      "price": 108.2245
+    },
+    {
+      "ticker": "NVDA",
+      "timestamp": "2026-08-13T16:00:00+00:00",
+      "price": 108.9003
+    },
+    {
+      "ticker": "NVDA",
+      "timestamp": "2026-08-14T16:00:00+00:00",
+      "price": 109.4862
+    },
+    {
+      "ticker": "NVDA",
+      "timestamp": "2026-08-17T16:00:00+00:00",
+      "price": 109.9711
+    },
+    {
+      "ticker": "NVDA",
+      "timestamp": "2026-08-18T16:00:00+00:00",
+      "price": 110.3468
+    },
+    {
+      "ticker": "NVDA",
+      "timestamp": "2026-08-19T16:00:00+00:00",
+      "price": 110.6081
+    },
+    {
+      "ticker": "NVDA",
+      "timestamp": "2026-08-20T16:00:00+00:00",
+      "price": 110.7531
+    },
+    {
+      "ticker": "NVDA",
+      "timestamp": "2026-08-21T16:00:00+00:00",
+      "price": 110.7829
+    },
+    {
+      "ticker": "NVDA",
+      "timestamp": "2026-08-24T16:00:00+00:00",
+      "price": 110.7019
+    },
+    {
+      "ticker": "NVDA",
+      "timestamp": "2026-08-25T16:00:00+00:00",
+      "price": 110.5177
+    },
+    {
+      "ticker": "NVDA",
+      "timestamp": "2026-08-26T16:00:00+00:00",
+      "price": 110.2405
+    },
+    {
+      "ticker": "NVDA",
+      "timestamp": "2026-08-27T16:00:00+00:00",
+      "price": 109.8833
+    },
+    {
+      "ticker": "NVDA",
+      "timestamp": "2026-08-28T16:00:00+00:00",
+      "price": 109.4612
+    },
+    {
+      "ticker": "NVDA",
+      "timestamp": "2026-08-31T16:00:00+00:00",
+      "price": 108.9912
+    },
+    {
+      "ticker": "NVDA",
+      "timestamp": "2026-09-01T16:00:00+00:00",
+      "price": 108.4914
+    },
+    {
+      "ticker": "NVDA",
+      "timestamp": "2026-09-02T16:00:00+00:00",
+      "price": 107.981
+    },
+    {
+      "ticker": "NVDA",
+      "timestamp": "2026-09-03T16:00:00+00:00",
+      "price": 107.4793
+    },
+    {
+      "ticker": "NVDA",
+      "timestamp": "2026-09-04T16:00:00+00:00",
+      "price": 107.0056
+    },
+    {
+      "ticker": "NVDA",
+      "timestamp": "2026-09-07T16:00:00+00:00",
+      "price": 106.578
+    },
+    {
+      "ticker": "NVDA",
+      "timestamp": "2026-09-08T16:00:00+00:00",
+      "price": 106.2138
+    },
+    {
+      "ticker": "NVDA",
+      "timestamp": "2026-09-09T16:00:00+00:00",
+      "price": 105.9283
+    },
+    {
+      "ticker": "NVDA",
+      "timestamp": "2026-09-10T16:00:00+00:00",
+      "price": 105.7345
+    },
+    {
+      "ticker": "NVDA",
+      "timestamp": "2026-09-11T16:00:00+00:00",
+      "price": 105.6431
+    },
+    {
+      "ticker": "NVDA",
+      "timestamp": "2026-09-14T16:00:00+00:00",
+      "price": 105.6619
+    },
+    {
+      "ticker": "NVDA",
+      "timestamp": "2026-09-15T16:00:00+00:00",
+      "price": 105.7955
+    },
+    {
+      "ticker": "NVDA",
+      "timestamp": "2026-09-16T16:00:00+00:00",
+      "price": 106.0456
+    },
+    {
+      "ticker": "NVDA",
+      "timestamp": "2026-09-17T16:00:00+00:00",
+      "price": 106.4103
+    },
+    {
+      "ticker": "NVDA",
+      "timestamp": "2026-09-18T16:00:00+00:00",
+      "price": 106.8849
+    },
+    {
+      "ticker": "NVDA",
+      "timestamp": "2026-09-21T16:00:00+00:00",
+      "price": 107.4614
+    },
+    {
+      "ticker": "NVDA",
+      "timestamp": "2026-09-22T16:00:00+00:00",
+      "price": 108.129
+    },
+    {
+      "ticker": "NVDA",
+      "timestamp": "2026-09-23T16:00:00+00:00",
+      "price": 108.8745
+    },
+    {
+      "ticker": "NVDA",
+      "timestamp": "2026-09-24T16:00:00+00:00",
+      "price": 109.6824
+    },
+    {
+      "ticker": "NVDA",
+      "timestamp": "2026-09-25T16:00:00+00:00",
+      "price": 110.5357
+    },
+    {
+      "ticker": "NVDA",
+      "timestamp": "2026-09-28T16:00:00+00:00",
+      "price": 111.4158
+    },
+    {
+      "ticker": "NVDA",
+      "timestamp": "2026-09-29T16:00:00+00:00",
+      "price": 112.3037
+    },
+    {
+      "ticker": "NVDA",
+      "timestamp": "2026-09-30T16:00:00+00:00",
+      "price": 113.1799
+    },
+    {
+      "ticker": "NVDA",
+      "timestamp": "2026-10-01T16:00:00+00:00",
+      "price": 114.0254
+    },
+    {
+      "ticker": "NVDA",
+      "timestamp": "2026-10-02T16:00:00+00:00",
+      "price": 114.822
+    },
+    {
+      "ticker": "NVDA",
+      "timestamp": "2026-10-05T16:00:00+00:00",
+      "price": 115.5528
+    },
+    {
+      "ticker": "NVDA",
+      "timestamp": "2026-10-06T16:00:00+00:00",
+      "price": 116.2029
+    },
+    {
+      "ticker": "NVDA",
+      "timestamp": "2026-10-07T16:00:00+00:00",
+      "price": 116.7594
+    },
+    {
+      "ticker": "NVDA",
+      "timestamp": "2026-10-08T16:00:00+00:00",
+      "price": 117.2121
+    },
+    {
+      "ticker": "NVDA",
+      "timestamp": "2026-10-09T16:00:00+00:00",
+      "price": 117.5538
+    },
+    {
+      "ticker": "NVDA",
+      "timestamp": "2026-10-12T16:00:00+00:00",
+      "price": 117.7802
+    },
+    {
+      "ticker": "NVDA",
+      "timestamp": "2026-10-13T16:00:00+00:00",
+      "price": 117.8902
+    },
+    {
+      "ticker": "NVDA",
+      "timestamp": "2026-10-14T16:00:00+00:00",
+      "price": 117.8861
+    },
+    {
+      "ticker": "NVDA",
+      "timestamp": "2026-10-15T16:00:00+00:00",
+      "price": 117.7732
+    },
+    {
+      "ticker": "NVDA",
+      "timestamp": "2026-10-16T16:00:00+00:00",
+      "price": 117.5598
+    },
+    {
+      "ticker": "NVDA",
+      "timestamp": "2026-10-19T16:00:00+00:00",
+      "price": 117.2571
+    },
+    {
+      "ticker": "NVDA",
+      "timestamp": "2026-10-20T16:00:00+00:00",
+      "price": 116.8786
+    },
+    {
+      "ticker": "NVDA",
+      "timestamp": "2026-10-21T16:00:00+00:00",
+      "price": 116.4403
+    },
+    {
+      "ticker": "NVDA",
+      "timestamp": "2026-10-22T16:00:00+00:00",
+      "price": 115.9593
+    },
+    {
+      "ticker": "NVDA",
+      "timestamp": "2026-10-23T16:00:00+00:00",
+      "price": 115.4543
+    },
+    {
+      "ticker": "NVDA",
+      "timestamp": "2026-10-26T16:00:00+00:00",
+      "price": 114.9445
+    },
+    {
+      "ticker": "NVDA",
+      "timestamp": "2026-10-27T16:00:00+00:00",
+      "price": 114.4492
+    },
+    {
+      "ticker": "NVDA",
+      "timestamp": "2026-10-28T16:00:00+00:00",
+      "price": 113.9875
+    },
+    {
+      "ticker": "NVDA",
+      "timestamp": "2026-10-29T16:00:00+00:00",
+      "price": 113.5773
+    },
+    {
+      "ticker": "NVDA",
+      "timestamp": "2026-10-30T16:00:00+00:00",
+      "price": 113.2352
+    },
+    {
+      "ticker": "NVDA",
+      "timestamp": "2026-11-02T16:00:00+00:00",
+      "price": 112.976
+    },
+    {
+      "ticker": "NVDA",
+      "timestamp": "2026-11-03T16:00:00+00:00",
+      "price": 112.8121
+    },
+    {
+      "ticker": "NVDA",
+      "timestamp": "2026-11-04T16:00:00+00:00",
+      "price": 112.7531
+    },
+    {
+      "ticker": "NVDA",
+      "timestamp": "2026-11-05T16:00:00+00:00",
+      "price": 112.8061
+    },
+    {
+      "ticker": "NVDA",
+      "timestamp": "2026-11-06T16:00:00+00:00",
+      "price": 112.9748
+    },
+    {
+      "ticker": "NVDA",
+      "timestamp": "2026-11-09T16:00:00+00:00",
+      "price": 113.2597
+    },
+    {
+      "ticker": "NVDA",
+      "timestamp": "2026-11-10T16:00:00+00:00",
+      "price": 113.6581
+    },
+    {
+      "ticker": "NVDA",
+      "timestamp": "2026-11-11T16:00:00+00:00",
+      "price": 114.1643
+    },
+    {
+      "ticker": "NVDA",
+      "timestamp": "2026-11-12T16:00:00+00:00",
+      "price": 114.7694
+    },
+    {
+      "ticker": "NVDA",
+      "timestamp": "2026-11-13T16:00:00+00:00",
+      "price": 115.462
+    },
+    {
+      "ticker": "NVDA",
+      "timestamp": "2026-11-16T16:00:00+00:00",
+      "price": 116.228
+    },
+    {
+      "ticker": "NVDA",
+      "timestamp": "2026-11-17T16:00:00+00:00",
+      "price": 117.0515
+    },
+    {
+      "ticker": "NVDA",
+      "timestamp": "2026-11-18T16:00:00+00:00",
+      "price": 117.9148
+    },
+    {
+      "ticker": "NVDA",
+      "timestamp": "2026-11-19T16:00:00+00:00",
+      "price": 118.7993
+    },
+    {
+      "ticker": "NVDA",
+      "timestamp": "2026-11-20T16:00:00+00:00",
+      "price": 119.6857
+    },
+    {
+      "ticker": "NVDA",
+      "timestamp": "2026-11-23T16:00:00+00:00",
+      "price": 120.5546
+    },
+    {
+      "ticker": "NVDA",
+      "timestamp": "2026-11-24T16:00:00+00:00",
+      "price": 121.3872
+    },
+    {
+      "ticker": "NVDA",
+      "timestamp": "2026-11-25T16:00:00+00:00",
+      "price": 122.1657
+    },
+    {
+      "ticker": "NVDA",
+      "timestamp": "2026-11-26T16:00:00+00:00",
+      "price": 118.0
+    },
+    {
+      "ticker": "NVDA",
+      "timestamp": "2026-11-27T16:00:00+00:00",
+      "price": 120.0
+    },
+    {
+      "ticker": "META",
+      "timestamp": "2026-07-27T16:00:00+00:00",
+      "price": 425.1102
+    },
+    {
+      "ticker": "META",
+      "timestamp": "2026-07-28T16:00:00+00:00",
+      "price": 428.7521
+    },
+    {
+      "ticker": "META",
+      "timestamp": "2026-07-29T16:00:00+00:00",
+      "price": 432.4503
+    },
+    {
+      "ticker": "META",
+      "timestamp": "2026-07-30T16:00:00+00:00",
+      "price": 436.1242
+    },
+    {
+      "ticker": "META",
+      "timestamp": "2026-07-31T16:00:00+00:00",
+      "price": 439.6937
+    },
+    {
+      "ticker": "META",
+      "timestamp": "2026-08-03T16:00:00+00:00",
+      "price": 443.0818
+    },
+    {
+      "ticker": "META",
+      "timestamp": "2026-08-04T16:00:00+00:00",
+      "price": 446.2164
+    },
+    {
+      "ticker": "META",
+      "timestamp": "2026-08-05T16:00:00+00:00",
+      "price": 449.0323
+    },
+    {
+      "ticker": "META",
+      "timestamp": "2026-08-06T16:00:00+00:00",
+      "price": 451.4733
+    },
+    {
+      "ticker": "META",
+      "timestamp": "2026-08-07T16:00:00+00:00",
+      "price": 453.4937
+    },
+    {
+      "ticker": "META",
+      "timestamp": "2026-08-10T16:00:00+00:00",
+      "price": 455.0591
+    },
+    {
+      "ticker": "META",
+      "timestamp": "2026-08-11T16:00:00+00:00",
+      "price": 456.148
+    },
+    {
+      "ticker": "META",
+      "timestamp": "2026-08-12T16:00:00+00:00",
+      "price": 456.752
+    },
+    {
+      "ticker": "META",
+      "timestamp": "2026-08-13T16:00:00+00:00",
+      "price": 456.8762
+    },
+    {
+      "ticker": "META",
+      "timestamp": "2026-08-14T16:00:00+00:00",
+      "price": 456.5389
+    },
+    {
+      "ticker": "META",
+      "timestamp": "2026-08-17T16:00:00+00:00",
+      "price": 455.7713
+    },
+    {
+      "ticker": "META",
+      "timestamp": "2026-08-18T16:00:00+00:00",
+      "price": 454.6164
+    },
+    {
+      "ticker": "META",
+      "timestamp": "2026-08-19T16:00:00+00:00",
+      "price": 453.1281
+    },
+    {
+      "ticker": "META",
+      "timestamp": "2026-08-20T16:00:00+00:00",
+      "price": 451.3694
+    },
+    {
+      "ticker": "META",
+      "timestamp": "2026-08-21T16:00:00+00:00",
+      "price": 449.4108
+    },
+    {
+      "ticker": "META",
+      "timestamp": "2026-08-24T16:00:00+00:00",
+      "price": 447.3284
+    },
+    {
+      "ticker": "META",
+      "timestamp": "2026-08-25T16:00:00+00:00",
+      "price": 445.2017
+    },
+    {
+      "ticker": "META",
+      "timestamp": "2026-08-26T16:00:00+00:00",
+      "price": 443.1115
+    },
+    {
+      "ticker": "META",
+      "timestamp": "2026-08-27T16:00:00+00:00",
+      "price": 441.1374
+    },
+    {
+      "ticker": "META",
+      "timestamp": "2026-08-28T16:00:00+00:00",
+      "price": 439.356
+    },
+    {
+      "ticker": "META",
+      "timestamp": "2026-08-31T16:00:00+00:00",
+      "price": 437.8385
+    },
+    {
+      "ticker": "META",
+      "timestamp": "2026-09-01T16:00:00+00:00",
+      "price": 436.6487
+    },
+    {
+      "ticker": "META",
+      "timestamp": "2026-09-02T16:00:00+00:00",
+      "price": 435.8413
+    },
+    {
+      "ticker": "META",
+      "timestamp": "2026-09-03T16:00:00+00:00",
+      "price": 435.4605
+    },
+    {
+      "ticker": "META",
+      "timestamp": "2026-09-04T16:00:00+00:00",
+      "price": 435.5388
+    },
+    {
+      "ticker": "META",
+      "timestamp": "2026-09-07T16:00:00+00:00",
+      "price": 436.0957
+    },
+    {
+      "ticker": "META",
+      "timestamp": "2026-09-08T16:00:00+00:00",
+      "price": 437.1375
+    },
+    {
+      "ticker": "META",
+      "timestamp": "2026-09-09T16:00:00+00:00",
+      "price": 438.6573
+    },
+    {
+      "ticker": "META",
+      "timestamp": "2026-09-10T16:00:00+00:00",
+      "price": 440.6346
+    },
+    {
+      "ticker": "META",
+      "timestamp": "2026-09-11T16:00:00+00:00",
+      "price": 443.0366
+    },
+    {
+      "ticker": "META",
+      "timestamp": "2026-09-14T16:00:00+00:00",
+      "price": 445.8183
+    },
+    {
+      "ticker": "META",
+      "timestamp": "2026-09-15T16:00:00+00:00",
+      "price": 448.9246
+    },
+    {
+      "ticker": "META",
+      "timestamp": "2026-09-16T16:00:00+00:00",
+      "price": 452.2911
+    },
+    {
+      "ticker": "META",
+      "timestamp": "2026-09-17T16:00:00+00:00",
+      "price": 455.8463
+    },
+    {
+      "ticker": "META",
+      "timestamp": "2026-09-18T16:00:00+00:00",
+      "price": 459.5135
+    },
+    {
+      "ticker": "META",
+      "timestamp": "2026-09-21T16:00:00+00:00",
+      "price": 463.2129
+    },
+    {
+      "ticker": "META",
+      "timestamp": "2026-09-22T16:00:00+00:00",
+      "price": 466.8637
+    },
+    {
+      "ticker": "META",
+      "timestamp": "2026-09-23T16:00:00+00:00",
+      "price": 470.3866
+    },
+    {
+      "ticker": "META",
+      "timestamp": "2026-09-24T16:00:00+00:00",
+      "price": 473.7057
+    },
+    {
+      "ticker": "META",
+      "timestamp": "2026-09-25T16:00:00+00:00",
+      "price": 476.7509
+    },
+    {
+      "ticker": "META",
+      "timestamp": "2026-09-28T16:00:00+00:00",
+      "price": 479.4595
+    },
+    {
+      "ticker": "META",
+      "timestamp": "2026-09-29T16:00:00+00:00",
+      "price": 481.7783
+    },
+    {
+      "ticker": "META",
+      "timestamp": "2026-09-30T16:00:00+00:00",
+      "price": 483.6647
+    },
+    {
+      "ticker": "META",
+      "timestamp": "2026-10-01T16:00:00+00:00",
+      "price": 485.0884
+    },
+    {
+      "ticker": "META",
+      "timestamp": "2026-10-02T16:00:00+00:00",
+      "price": 486.0317
+    },
+    {
+      "ticker": "META",
+      "timestamp": "2026-10-05T16:00:00+00:00",
+      "price": 486.4902
+    },
+    {
+      "ticker": "META",
+      "timestamp": "2026-10-06T16:00:00+00:00",
+      "price": 486.473
+    },
+    {
+      "ticker": "META",
+      "timestamp": "2026-10-07T16:00:00+00:00",
+      "price": 486.0024
+    },
+    {
+      "ticker": "META",
+      "timestamp": "2026-10-08T16:00:00+00:00",
+      "price": 485.1133
+    },
+    {
+      "ticker": "META",
+      "timestamp": "2026-10-09T16:00:00+00:00",
+      "price": 483.8519
+    },
+    {
+      "ticker": "META",
+      "timestamp": "2026-10-12T16:00:00+00:00",
+      "price": 482.2753
+    },
+    {
+      "ticker": "META",
+      "timestamp": "2026-10-13T16:00:00+00:00",
+      "price": 480.4487
+    },
+    {
+      "ticker": "META",
+      "timestamp": "2026-10-14T16:00:00+00:00",
+      "price": 478.4446
+    },
+    {
+      "ticker": "META",
+      "timestamp": "2026-10-15T16:00:00+00:00",
+      "price": 476.3405
+    },
+    {
+      "ticker": "META",
+      "timestamp": "2026-10-16T16:00:00+00:00",
+      "price": 474.2163
+    },
+    {
+      "ticker": "META",
+      "timestamp": "2026-10-19T16:00:00+00:00",
+      "price": 472.1527
+    },
+    {
+      "ticker": "META",
+      "timestamp": "2026-10-20T16:00:00+00:00",
+      "price": 470.2288
+    },
+    {
+      "ticker": "META",
+      "timestamp": "2026-10-21T16:00:00+00:00",
+      "price": 468.5196
+    },
+    {
+      "ticker": "META",
+      "timestamp": "2026-10-22T16:00:00+00:00",
+      "price": 467.0943
+    },
+    {
+      "ticker": "META",
+      "timestamp": "2026-10-23T16:00:00+00:00",
+      "price": 466.0143
+    },
+    {
+      "ticker": "META",
+      "timestamp": "2026-10-26T16:00:00+00:00",
+      "price": 465.3311
+    },
+    {
+      "ticker": "META",
+      "timestamp": "2026-10-27T16:00:00+00:00",
+      "price": 465.0857
+    },
+    {
+      "ticker": "META",
+      "timestamp": "2026-10-28T16:00:00+00:00",
+      "price": 465.3065
+    },
+    {
+      "ticker": "META",
+      "timestamp": "2026-10-29T16:00:00+00:00",
+      "price": 466.0092
+    },
+    {
+      "ticker": "META",
+      "timestamp": "2026-10-30T16:00:00+00:00",
+      "price": 467.1962
+    },
+    {
+      "ticker": "META",
+      "timestamp": "2026-11-02T16:00:00+00:00",
+      "price": 468.8564
+    },
+    {
+      "ticker": "META",
+      "timestamp": "2026-11-03T16:00:00+00:00",
+      "price": 470.9655
+    },
+    {
+      "ticker": "META",
+      "timestamp": "2026-11-04T16:00:00+00:00",
+      "price": 473.4869
+    },
+    {
+      "ticker": "META",
+      "timestamp": "2026-11-05T16:00:00+00:00",
+      "price": 476.3726
+    },
+    {
+      "ticker": "META",
+      "timestamp": "2026-11-06T16:00:00+00:00",
+      "price": 479.5643
+    },
+    {
+      "ticker": "META",
+      "timestamp": "2026-11-09T16:00:00+00:00",
+      "price": 482.9954
+    },
+    {
+      "ticker": "META",
+      "timestamp": "2026-11-10T16:00:00+00:00",
+      "price": 486.5925
+    },
+    {
+      "ticker": "META",
+      "timestamp": "2026-11-11T16:00:00+00:00",
+      "price": 490.2779
+    },
+    {
+      "ticker": "META",
+      "timestamp": "2026-11-12T16:00:00+00:00",
+      "price": 493.9712
+    },
+    {
+      "ticker": "META",
+      "timestamp": "2026-11-13T16:00:00+00:00",
+      "price": 497.5917
+    },
+    {
+      "ticker": "META",
+      "timestamp": "2026-11-16T16:00:00+00:00",
+      "price": 501.0611
+    },
+    {
+      "ticker": "META",
+      "timestamp": "2026-11-17T16:00:00+00:00",
+      "price": 504.3048
+    },
+    {
+      "ticker": "META",
+      "timestamp": "2026-11-18T16:00:00+00:00",
+      "price": 507.2549
+    },
+    {
+      "ticker": "META",
+      "timestamp": "2026-11-19T16:00:00+00:00",
+      "price": 509.8513
+    },
+    {
+      "ticker": "META",
+      "timestamp": "2026-11-20T16:00:00+00:00",
+      "price": 512.044
+    },
+    {
+      "ticker": "META",
+      "timestamp": "2026-11-23T16:00:00+00:00",
+      "price": 513.7938
+    },
+    {
+      "ticker": "META",
+      "timestamp": "2026-11-24T16:00:00+00:00",
+      "price": 515.0742
+    },
+    {
+      "ticker": "META",
+      "timestamp": "2026-11-25T16:00:00+00:00",
+      "price": 515.8715
+    },
+    {
+      "ticker": "META",
+      "timestamp": "2026-11-26T16:00:00+00:00",
+      "price": 498.0
+    },
+    {
+      "ticker": "META",
+      "timestamp": "2026-11-27T16:00:00+00:00",
+      "price": 500.0
+    },
+    {
+      "ticker": "NFLX",
+      "timestamp": "2026-07-27T16:00:00+00:00",
+      "price": 529.7967
+    },
+    {
+      "ticker": "NFLX",
+      "timestamp": "2026-07-28T16:00:00+00:00",
+      "price": 533.1758
+    },
+    {
+      "ticker": "NFLX",
+      "timestamp": "2026-07-29T16:00:00+00:00",
+      "price": 536.1051
+    },
+    {
+      "ticker": "NFLX",
+      "timestamp": "2026-07-30T16:00:00+00:00",
+      "price": 538.5295
+    },
+    {
+      "ticker": "NFLX",
+      "timestamp": "2026-07-31T16:00:00+00:00",
+      "price": 540.4079
+    },
+    {
+      "ticker": "NFLX",
+      "timestamp": "2026-08-03T16:00:00+00:00",
+      "price": 541.7146
+    },
+    {
+      "ticker": "NFLX",
+      "timestamp": "2026-08-04T16:00:00+00:00",
+      "price": 542.4394
+    },
+    {
+      "ticker": "NFLX",
+      "timestamp": "2026-08-05T16:00:00+00:00",
+      "price": 542.5885
+    },
+    {
+      "ticker": "NFLX",
+      "timestamp": "2026-08-06T16:00:00+00:00",
+      "price": 542.1837
+    },
+    {
+      "ticker": "NFLX",
+      "timestamp": "2026-08-07T16:00:00+00:00",
+      "price": 541.2626
+    },
+    {
+      "ticker": "NFLX",
+      "timestamp": "2026-08-10T16:00:00+00:00",
+      "price": 539.8768
+    },
+    {
+      "ticker": "NFLX",
+      "timestamp": "2026-08-11T16:00:00+00:00",
+      "price": 538.0908
+    },
+    {
+      "ticker": "NFLX",
+      "timestamp": "2026-08-12T16:00:00+00:00",
+      "price": 535.9803
+    },
+    {
+      "ticker": "NFLX",
+      "timestamp": "2026-08-13T16:00:00+00:00",
+      "price": 533.63
+    },
+    {
+      "ticker": "NFLX",
+      "timestamp": "2026-08-14T16:00:00+00:00",
+      "price": 531.1311
+    },
+    {
+      "ticker": "NFLX",
+      "timestamp": "2026-08-17T16:00:00+00:00",
+      "price": 528.5791
+    },
+    {
+      "ticker": "NFLX",
+      "timestamp": "2026-08-18T16:00:00+00:00",
+      "price": 526.0709
+    },
+    {
+      "ticker": "NFLX",
+      "timestamp": "2026-08-19T16:00:00+00:00",
+      "price": 523.702
+    },
+    {
+      "ticker": "NFLX",
+      "timestamp": "2026-08-20T16:00:00+00:00",
+      "price": 521.5643
+    },
+    {
+      "ticker": "NFLX",
+      "timestamp": "2026-08-21T16:00:00+00:00",
+      "price": 519.7433
+    },
+    {
+      "ticker": "NFLX",
+      "timestamp": "2026-08-24T16:00:00+00:00",
+      "price": 518.3155
+    },
+    {
+      "ticker": "NFLX",
+      "timestamp": "2026-08-25T16:00:00+00:00",
+      "price": 517.3466
+    },
+    {
+      "ticker": "NFLX",
+      "timestamp": "2026-08-26T16:00:00+00:00",
+      "price": 516.8897
+    },
+    {
+      "ticker": "NFLX",
+      "timestamp": "2026-08-27T16:00:00+00:00",
+      "price": 516.9836
+    },
+    {
+      "ticker": "NFLX",
+      "timestamp": "2026-08-28T16:00:00+00:00",
+      "price": 517.6519
+    },
+    {
+      "ticker": "NFLX",
+      "timestamp": "2026-08-31T16:00:00+00:00",
+      "price": 518.9021
+    },
+    {
+      "ticker": "NFLX",
+      "timestamp": "2026-09-01T16:00:00+00:00",
+      "price": 520.7258
+    },
+    {
+      "ticker": "NFLX",
+      "timestamp": "2026-09-02T16:00:00+00:00",
+      "price": 523.0987
+    },
+    {
+      "ticker": "NFLX",
+      "timestamp": "2026-09-03T16:00:00+00:00",
+      "price": 525.981
+    },
+    {
+      "ticker": "NFLX",
+      "timestamp": "2026-09-04T16:00:00+00:00",
+      "price": 529.3191
+    },
+    {
+      "ticker": "NFLX",
+      "timestamp": "2026-09-07T16:00:00+00:00",
+      "price": 533.0466
+    },
+    {
+      "ticker": "NFLX",
+      "timestamp": "2026-09-08T16:00:00+00:00",
+      "price": 537.0864
+    },
+    {
+      "ticker": "NFLX",
+      "timestamp": "2026-09-09T16:00:00+00:00",
+      "price": 541.3526
+    },
+    {
+      "ticker": "NFLX",
+      "timestamp": "2026-09-10T16:00:00+00:00",
+      "price": 545.7533
+    },
+    {
+      "ticker": "NFLX",
+      "timestamp": "2026-09-11T16:00:00+00:00",
+      "price": 550.1926
+    },
+    {
+      "ticker": "NFLX",
+      "timestamp": "2026-09-14T16:00:00+00:00",
+      "price": 554.5736
+    },
+    {
+      "ticker": "NFLX",
+      "timestamp": "2026-09-15T16:00:00+00:00",
+      "price": 558.801
+    },
+    {
+      "ticker": "NFLX",
+      "timestamp": "2026-09-16T16:00:00+00:00",
+      "price": 562.784
+    },
+    {
+      "ticker": "NFLX",
+      "timestamp": "2026-09-17T16:00:00+00:00",
+      "price": 566.4382
+    },
+    {
+      "ticker": "NFLX",
+      "timestamp": "2026-09-18T16:00:00+00:00",
+      "price": 569.6885
+    },
+    {
+      "ticker": "NFLX",
+      "timestamp": "2026-09-21T16:00:00+00:00",
+      "price": 572.471
+    },
+    {
+      "ticker": "NFLX",
+      "timestamp": "2026-09-22T16:00:00+00:00",
+      "price": 574.7348
+    },
+    {
+      "ticker": "NFLX",
+      "timestamp": "2026-09-23T16:00:00+00:00",
+      "price": 576.4432
+    },
+    {
+      "ticker": "NFLX",
+      "timestamp": "2026-09-24T16:00:00+00:00",
+      "price": 577.5751
+    },
+    {
+      "ticker": "NFLX",
+      "timestamp": "2026-09-25T16:00:00+00:00",
+      "price": 578.1253
+    },
+    {
+      "ticker": "NFLX",
+      "timestamp": "2026-09-28T16:00:00+00:00",
+      "price": 578.1047
+    },
+    {
+      "ticker": "NFLX",
+      "timestamp": "2026-09-29T16:00:00+00:00",
+      "price": 577.54
+    },
+    {
+      "ticker": "NFLX",
+      "timestamp": "2026-09-30T16:00:00+00:00",
+      "price": 576.473
+    },
+    {
+      "ticker": "NFLX",
+      "timestamp": "2026-10-01T16:00:00+00:00",
+      "price": 574.9594
+    },
+    {
+      "ticker": "NFLX",
+      "timestamp": "2026-10-02T16:00:00+00:00",
+      "price": 573.0674
+    },
+    {
+      "ticker": "NFLX",
+      "timestamp": "2026-10-05T16:00:00+00:00",
+      "price": 570.8755
+    },
+    {
+      "ticker": "NFLX",
+      "timestamp": "2026-10-06T16:00:00+00:00",
+      "price": 568.4706
+    },
+    {
+      "ticker": "NFLX",
+      "timestamp": "2026-10-07T16:00:00+00:00",
+      "price": 565.9456
+    },
+    {
+      "ticker": "NFLX",
+      "timestamp": "2026-10-08T16:00:00+00:00",
+      "price": 563.3966
+    },
+    {
+      "ticker": "NFLX",
+      "timestamp": "2026-10-09T16:00:00+00:00",
+      "price": 560.9203
+    },
+    {
+      "ticker": "NFLX",
+      "timestamp": "2026-10-12T16:00:00+00:00",
+      "price": 558.6116
+    },
+    {
+      "ticker": "NFLX",
+      "timestamp": "2026-10-13T16:00:00+00:00",
+      "price": 556.5606
+    },
+    {
+      "ticker": "NFLX",
+      "timestamp": "2026-10-14T16:00:00+00:00",
+      "price": 554.8503
+    },
+    {
+      "ticker": "NFLX",
+      "timestamp": "2026-10-15T16:00:00+00:00",
+      "price": 553.5542
+    },
+    {
+      "ticker": "NFLX",
+      "timestamp": "2026-10-16T16:00:00+00:00",
+      "price": 552.7344
+    },
+    {
+      "ticker": "NFLX",
+      "timestamp": "2026-10-19T16:00:00+00:00",
+      "price": 552.4399
+    },
+    {
+      "ticker": "NFLX",
+      "timestamp": "2026-10-20T16:00:00+00:00",
+      "price": 552.7048
+    },
+    {
+      "ticker": "NFLX",
+      "timestamp": "2026-10-21T16:00:00+00:00",
+      "price": 553.5481
+    },
+    {
+      "ticker": "NFLX",
+      "timestamp": "2026-10-22T16:00:00+00:00",
+      "price": 554.9725
+    },
+    {
+      "ticker": "NFLX",
+      "timestamp": "2026-10-23T16:00:00+00:00",
+      "price": 556.9647
+    },
+    {
+      "ticker": "NFLX",
+      "timestamp": "2026-10-26T16:00:00+00:00",
+      "price": 559.4957
+    },
+    {
+      "ticker": "NFLX",
+      "timestamp": "2026-10-27T16:00:00+00:00",
+      "price": 562.5214
+    },
+    {
+      "ticker": "NFLX",
+      "timestamp": "2026-10-28T16:00:00+00:00",
+      "price": 565.9842
+    },
+    {
+      "ticker": "NFLX",
+      "timestamp": "2026-10-29T16:00:00+00:00",
+      "price": 569.8142
+    },
+    {
+      "ticker": "NFLX",
+      "timestamp": "2026-10-30T16:00:00+00:00",
+      "price": 573.9315
+    },
+    {
+      "ticker": "NFLX",
+      "timestamp": "2026-11-02T16:00:00+00:00",
+      "price": 578.2481
+    },
+    {
+      "ticker": "NFLX",
+      "timestamp": "2026-11-03T16:00:00+00:00",
+      "price": 582.6706
+    },
+    {
+      "ticker": "NFLX",
+      "timestamp": "2026-11-04T16:00:00+00:00",
+      "price": 587.1025
+    },
+    {
+      "ticker": "NFLX",
+      "timestamp": "2026-11-05T16:00:00+00:00",
+      "price": 591.4472
+    },
+    {
+      "ticker": "NFLX",
+      "timestamp": "2026-11-06T16:00:00+00:00",
+      "price": 595.6104
+    },
+    {
+      "ticker": "NFLX",
+      "timestamp": "2026-11-09T16:00:00+00:00",
+      "price": 599.5029
+    },
+    {
+      "ticker": "NFLX",
+      "timestamp": "2026-11-10T16:00:00+00:00",
+      "price": 603.0429
+    },
+    {
+      "ticker": "NFLX",
+      "timestamp": "2026-11-11T16:00:00+00:00",
+      "price": 606.1587
+    },
+    {
+      "ticker": "NFLX",
+      "timestamp": "2026-11-12T16:00:00+00:00",
+      "price": 608.7898
+    },
+    {
+      "ticker": "NFLX",
+      "timestamp": "2026-11-13T16:00:00+00:00",
+      "price": 610.8897
+    },
+    {
+      "ticker": "NFLX",
+      "timestamp": "2026-11-16T16:00:00+00:00",
+      "price": 612.4262
+    },
+    {
+      "ticker": "NFLX",
+      "timestamp": "2026-11-17T16:00:00+00:00",
+      "price": 613.3829
+    },
+    {
+      "ticker": "NFLX",
+      "timestamp": "2026-11-18T16:00:00+00:00",
+      "price": 613.7594
+    },
+    {
+      "ticker": "NFLX",
+      "timestamp": "2026-11-19T16:00:00+00:00",
+      "price": 613.5716
+    },
+    {
+      "ticker": "NFLX",
+      "timestamp": "2026-11-20T16:00:00+00:00",
+      "price": 612.8507
+    },
+    {
+      "ticker": "NFLX",
+      "timestamp": "2026-11-23T16:00:00+00:00",
+      "price": 611.6428
+    },
+    {
+      "ticker": "NFLX",
+      "timestamp": "2026-11-24T16:00:00+00:00",
+      "price": 610.0077
+    },
+    {
+      "ticker": "NFLX",
+      "timestamp": "2026-11-25T16:00:00+00:00",
+      "price": 608.0168
+    },
+    {
+      "ticker": "NFLX",
+      "timestamp": "2026-11-26T16:00:00+00:00",
+      "price": 598.0
+    },
+    {
+      "ticker": "NFLX",
+      "timestamp": "2026-11-27T16:00:00+00:00",
+      "price": 600.0
+    }
+  ]
+}

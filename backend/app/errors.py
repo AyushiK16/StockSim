@@ -8,22 +8,16 @@ class AppError(Exception):
         super().__init__(self.message)
 
 
-class SymbolNotFound(AppError):
+class TickerNotFound(AppError):
     status_code = 404
-    code = "SYMBOL_NOT_FOUND"
-    default_message = "The requested stock symbol was not found."
+    code = "TICKER_NOT_FOUND"
+    default_message = "The requested stock ticker was not found."
 
 
 class MarketDataUnavailable(AppError):
     status_code = 503
     code = "MARKET_DATA_UNAVAILABLE"
     default_message = "Market data is currently unavailable."
-
-
-class InvalidQuantity(AppError):
-    status_code = 422
-    code = "INVALID_QUANTITY"
-    default_message = "Quantity must be a positive integer."
 
 
 class InsufficientFunds(AppError):
@@ -36,3 +30,21 @@ class InsufficientShares(AppError):
     status_code = 400
     code = "INSUFFICIENT_SHARES"
     default_message = "There are insufficient shares for this trade."
+
+
+class OrderNotFound(AppError):
+    status_code = 404
+    code = "ORDER_NOT_FOUND"
+    default_message = "The requested order was not found."
+
+
+class OrderConflict(AppError):
+    status_code = 409
+    code = "ORDER_NOT_OPEN"
+    default_message = "Only an open order can be cancelled."
+
+
+class CurrencyMismatch(AppError):
+    status_code = 400
+    code = "CURRENCY_MISMATCH"
+    default_message = "Stock and wallet currencies must match; currency conversion is not supported."

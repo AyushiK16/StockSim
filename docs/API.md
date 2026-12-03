@@ -1,129 +1,183 @@
 # API and shared data contracts
 
-## Status
+## Status and conventions
 
-This document separates the existing starter API from the master prompt's target interfaces. No source-code or database migration is included in this shared repository preparation. Target endpoints and fields are not implemented merely because they appear here.
+Person 1's trading endpoints and Person 3's analytics/learning endpoints below are integrated. Person 2's intelligence endpoints remain integration targets.
 
-Base URL: `http://localhost:8000/api`. Interactive runtime documentation: `http://localhost:8000/docs`.
+Base URL: `http://localhost:8000/api`. Runtime schema and request forms: `http://localhost:8000/docs`.
 
-## Existing starter API
+- One demo user, ID 1; no authentication. Run locally for educational use, not real trading or production accounts.
+- JSON uses snake_case and numeric money. Python calculations use Decimal; persisted monetary values use `Numeric(14,4)` with four-decimal `ROUND_HALF_UP` rounding. The UI normally displays two currency decimals.
+- Tickers are trimmed and uppercased. Timestamps are ISO 8601 UTC; UI times are browser-local.
+- Application errors: `{"detail":"message","code":"ERROR_CODE"}`. Validation failures use FastAPI's HTTP 422 `detail` list. Unknown tickers/orders are 404; insufficient available funds/shares or mismatched currencies are 400; non-open cancellation is 409; unavailable execution quotes are 503.
+- Individual data source labels are `live`, `delayed`, `historical`, `simulated` or `sample`. Analytics aggregates may use `mixed` with a `data_sources` list; absent risk history uses `unavailable`. Do not infer live data from a response timestamp.
+- The old `symbol`, `avg_cost`, `prev_close` and quote `price` aliases are removed. Use `ticker`, `average_price`, `previous_close` and `current_price`.
 
-| Method | Path | Current response |
+## Shared frontend client
+
+`frontend/src/api/api.ts` default-exports the one Axios client. From a module page import it from `../api/api`. The client already includes `/api` in its base URL (`VITE_API_URL`); use request paths such as `/news`, not `/api/news`.
+
+Use typed Axios calls and read `response.data`. Failures become an Error with a readable `message` and string `code`; exported `ApiError` describes it, but caught unknown values still require normal TypeScript narrowing.
+
+Trading wrappers/types are in `api/stocks.ts`, `api/portfolio.ts` and `api/trading.ts`. Reuse the shared client; do not create another base-URL configuration.
+
+## Implemented endpoints
+
+| Method | Path | Response / behavior |
 | --- | --- | --- |
-| GET | `/api/health` | Object with `status: "ok"` |
-| GET | `/api/stocks/{symbol}/quote` | `symbol`, `price`, `change`, `change_pct`, `prev_close`, `fetched_at`, `is_stale` |
-| GET | `/api/portfolio` | `cash_balance`, `holdings`; each holding has `symbol`, `quantity`, `avg_cost` |
+| GET | `/api/health` | `{"status":"ok"}` |
+| GET | `/api/stocks?q=apple` | Stock array; optional case-insensitive literal company/ticker search |
+| GET | `/api/stocks/{ticker}/quote` | Stock object; provider/cache updates may be persisted, never trades |
+| GET | `/api/stocks/{ticker}/history` | `{ticker,currency,points:[{timestamp,price,data_source}]}` chronological observations |
+| POST | `/api/stocks/advance` | `{message}`; explicitly advances simulated quotes in mock mode only |
+| GET | `/api/portfolio` | Portfolio summary and holdings below; read-only account valuation |
+| GET | `/api/portfolio/transactions` | Executed transaction array, newest first |
+| GET | `/api/portfolio/history` | `{currency,points:[{timestamp,cash_balance,holdings_value,total_value,data_sources}]}` chronological actual account observations |
+| GET | `/api/portfolio/watchlist` | Current user's saved Stock objects |
+| POST | `/api/portfolio/watchlist` | Body `{ticker}`; returns Stock; idempotent |
+| DELETE | `/api/portfolio/watchlist/{ticker}` | HTTP 204; idempotent |
+| GET | `/api/trade/orders` | Current user's Order objects, newest first |
+| POST | `/api/trade/orders` | Validated order body below; returns Order with HTTP 201 |
+| POST | `/api/trade/orders/{order_id}/cancel` | Cancels own OPEN order, returns updated Order |
+| POST | `/api/trade/orders/process` | `{filled_order_ids:[],notices:[]}`; refreshes held/open-order quotes, evaluates own pending limits and records account value |
 
-Quotes normalize whitespace/case. The fixed sample tickers are AAPL, MSFT, GOOGL, AMZN, TSLA, NVDA, META and NFLX. Values are sample, not live; a fetch timestamp is not the timestamp of a real market observation. The current quote response does not yet include explicit provenance fields, so consumers must not infer live data from `is_stale: false`.
+### Stock
 
-Unknown tickers return HTTP 404 with code `SYMBOL_NOT_FOUND`. Selecting unavailable live mode returns HTTP 503 with code `MARKET_DATA_UNAVAILABLE`. Application errors have `detail` (message) and `code`; FastAPI validation failures have a `detail` list.
+Required master fields: `id`, `ticker`, `name`, `sector`, `current_price`, `previous_close`.
 
-All current requests use demo user ID 1 through the shared dependency. There is no authentication or real order execution. Trading endpoints, search/popular lists, transaction history, intelligence, analytics and learning are not currently implemented.
+Additional fields: `currency`, `exchange`, `data_source`, nullable `as_of`, nullable `notice`, and boolean `can_trade`.
 
-## Target shared conventions
+The bundled catalogue is USD/NASDAQ: AAPL, MSFT, GOOGL, AMZN, TSLA, NVDA, META and NFLX. A fresh database uses sample prices. Quotes come from shared `Stock` rows, not an independent module database. Unknown legacy tickers can be preserved with missing prices/metadata; a quote without usable prices returns 503 rather than an invented value. The browse endpoint lists stocks with available current and previous prices.
 
-Person 1 implements the master-prompt alignment, with confirmation from Persons 2 and 3 before dependent work. Do not silently reuse starter field names as final contracts or maintain competing schemas.
+In `MARKET_MODE=live`, a configured Finnhub key enables provider quotes, conservatively labelled `delayed`; `as_of` is the provider's timestamp, not fetch time. Successful results are cached for `QUOTE_TTL_SECONDS`. Missing credentials, failed requests or invalid provider values preserve stored quotes with an explanatory notice and `can_trade: false`. Both the UI and execution service reject trading on this fallback. Nothing executes real financial transactions.
 
-- JSON uses snake_case; financial values are numbers, identifiers are stable, quantities are positive integers for orders.
-- Money calculations use Python Decimal and appropriate numeric storage; conversion for JSON occurs at the response boundary.
-- Tickers are trimmed/uppercased; timestamps use ISO 8601 with a UTC timezone.
-- Currency, exchange, units and provenance must be explicit and consistent before datasets are combined. Do not combine current US samples with Indian equities as if they share a market/currency.
-- Each data source is identified as `live`, `delayed`, `historical`, `simulated` or `sample`. Sample news retains `is_sample: true`. Historical inputs also document whether they are real observations or sample observations.
-- Missing/insufficient data must be explained; do not substitute fabricated history, risk metrics, news or classifier output.
-- Changes to shared fields, request bodies and response structures require coordination. Additional fields are permitted; agreed fields must not be silently renamed or removed.
+In mock mode, sample/simulated quotes are executable. Switching from provider mode does not silently relabel an old provider price; explicitly advancing the demo market starts a simulated path.
 
-### Target Stock
+### Stock history and demo advancement
 
-Required master-prompt fields:
+`data/prices.json` contains 90 artificial weekday observations per bundled stock, ending 2026-11-27. They are deterministic trend/sine examples, not verified exchange data; final two sample points match the seed catalogue. They are seeded idempotently with source `sample`. Explicit market advancement appends source `simulated` observations. It follows a deterministic repeating percentage path, not a forecast.
 
-`id`, `ticker`, `name`, `sector`, `current_price`, `previous_close`.
+Provider observations are stored with their actual timestamps/source. The history API never joins artificial observations into a provider series: sample/simulated current stocks return artificial history; provider stocks return provider/historical observations only. An empty or short provider series is valid; it is not replaced by invented history. Benchmark data is not bundled, so beta cannot be assumed available.
 
-`id` is the stock identifier referenced by holdings/watchlists. Provenance and market/currency metadata must accompany the relevant dataset/API response.
+`POST /stocks/advance` changes prices only. It does not itself fill orders; the frontend follows it with `POST /trade/orders/process`. In live mode, advancing the demo market returns 503 without modifying prices.
 
-### Target Holding
+### Portfolio and Holding
 
-Required fields:
+Portfolio fields:
+
+`cash_balance`, `currency`, `reserved_cash`, `available_cash`, `invested_value`, `current_value`, `total_value`, `realized_profit_loss`, `unrealized_profit_loss`, `total_profit_loss`, `profit_loss_percentage`, `holdings`.
+
+Holding master fields:
 
 `stock_id`, `ticker`, `quantity`, `average_price`, `current_price`, `invested_value`, `current_value`, `profit_loss`.
 
-- `invested_value = quantity * average_price`: cost basis of the remaining holding.
-- `current_value = quantity * current_price`.
-- `profit_loss = current_value - invested_value`: unrealised P&L of the remaining holding, not realised sale proceeds.
+Additional Holding fields: `name`, `sector`, `previous_close`, `currency`, `data_source`, `reserved_quantity`, `available_quantity`.
 
-The current starter uses `symbol` and `avg_cost`; these are not yet aligned. Person 1 must migrate models, serializers, callers and affected tests together before dependent modules use the target shape.
+Calculations:
 
-### Target Transaction
+- Wallet cash includes cash reserved by OPEN buy limits; `available_cash = cash_balance - reserved_cash`.
+- `current_value = quantity * current_price` for a holding; the portfolio field is the sum of held market values.
+- `invested_value` is the exact remaining purchase cost, not a recomputation from a rounded unit average. `Holding.cost_basis` preserves it; legacy/manual holdings without that value derive it from their stored quantity/average.
+- `average_price` is the weighted unit cost rounded to four decimals. Partial sales retain that displayed average. Use `invested_value`/`cost_basis` for accounting to avoid rounding drift.
+- Partial sales allocate remaining cost proportionally, rounding the allocation to four decimals; the unsold balance retains the exact remainder. Full liquidation allocates all remaining cost. Realised P&L is sale proceeds minus allocated cost.
+- Holding `profit_loss = current_value - invested_value` (unrealised). Portfolio total P&L is realised plus unrealised.
+- `total_value = cash_balance + current_value`; reserved cash is not added a second time.
+- `profit_loss_percentage = unrealized_profit_loss / invested_value * 100`, or zero with no remaining cost basis. This is a holding return, not an account/deposit-adjusted return.
 
-Required fields:
+Portfolio GETs use stored quotes without placing orders, refreshing provider prices or adding account history. Explicit processing refreshes held quotes. Missing held prices cause a meaningful 503 valuation error; they are not replaced with purchase prices. A complete account observation is required for a fill; processing explains and skips fills when an existing holding cannot be valued.
 
-`id`, `ticker`, `transaction_type`, `quantity`, `price`, `total_amount`, `timestamp`.
+### Order requests, reservations and fills
 
-`transaction_type` is `BUY` or `SELL`; `total_amount = quantity * price`. Preserve separate realised P&L information when implemented. Pending limit orders are not executed transactions; order status, reservations and execution rules must be agreed before implementation. A rejected/unfilled order must not appear as a completed trade.
+Example request:
 
-### Target News
+```json
+{"ticker":"AAPL","transaction_type":"BUY","quantity":2,"order_type":"LIMIT","limit_price":198}
+```
 
-Required fields:
+- `transaction_type`: `BUY` or `SELL`; `order_type`: `MARKET` or `LIMIT`.
+- Quantity must be a strict integer from 1 through 2147483647. Booleans, fractions and numeric strings are rejected.
+- LIMIT requires a positive finite `limit_price`, at most four decimal places and compatible with `Numeric(14,4)`.
+- MARKET must omit `limit_price`, including null. Client execution prices and extra fields are rejected.
+- Market orders fill at the server's eligible current quote. Marketable limits fill immediately at that quote: buy at/below limit, sell at/above limit.
+- Unmarketable buy limits reserve `quantity * limit_price`; sell limits reserve shares. Reservations are derived from OPEN orders; ownership/actual cash change only on a fill.
+- Other orders cannot consume reserved funds/shares. Processing excludes the filling order's own reservation when checking availability.
+- Cancelling an OPEN order releases reservations without adding a transaction. Filled/cancelled orders remain in history.
+- SQLite writes are serialized and wallet, cost basis, holdings, transaction, order and account observation commit or roll back together.
+- Stock and wallet currencies must match (`CURRENCY_MISMATCH` on new orders); no FX conversion is implied. Processing skips an order if its stock currency no longer matches. Existing mixed-currency holdings produce a valuation error rather than an incorrect combined total.
+- No partial fills, shorts, fees, market-hours enforcement or background processing. Pending limits are checked on placement and explicit `/trade/orders/process` calls. A favourable crossing that occurred between manual checks is not reconstructed later.
 
-`id`, `ticker`, `headline`, `summary`, `source`, `published_at`, `sentiment`, `sentiment_score`, `category`, `is_sample`.
+Order response fields:
 
-`sentiment` is `positive`, `negative` or `neutral`; VADER compound scores range from -1 to 1. Scores must come from the classifier, not manually invented values. Person 2 documents classification thresholds, aggregation, deduplication and empty-result behavior. News sentiment is not a prediction of future returns.
+`id`, `ticker`, `transaction_type`, `order_type`, `quantity`, nullable `limit_price`, `status` (`OPEN`, `FILLED`, `CANCELLED`), nullable `filled_price`, nullable `transaction_id`, `created_at`, nullable `filled_at`.
 
-### Target portfolio analytics summary
+### Transactions and observed performance
 
-Required fields:
+Transaction fields preserve the master contract:
 
-`total_value`, `cash_balance`, `invested_value`, `total_profit_loss`, `profit_loss_percentage`, `diversification_score`, `risk_level`.
+`id`, `ticker`, `transaction_type`, `quantity`, `price`, `total_amount`, `timestamp`, plus `realized_profit_loss` (null on buys).
 
-The master prompt's sample numbers are illustrative, not a calculation definition. Before implementation, Persons 1 and 3 agree whether totals include cash, the P&L baseline and treatment of realised returns, and percentage denominators. Person 3 documents score methodology and limitations. Zero/insufficient history must not result in invented beta, correlation or VaR; unavailable metrics need an explicit explanation.
+`total_amount = quantity * price`. Only executions create transactions; pending/cancelled orders do not. Database records link `stock_id` to `Stock.id`; ticker is obtained by joining the shared stock table.
 
-Risk alerts include severity, explanation, affected stock/sector and an educational recommendation. Scenario inputs/outputs must clearly describe hypothetical shocks, not execute trades.
+Account history is recorded on successful fills and explicit refresh/process actions, plus one initial observation when prices permit. It begins with the actual account, not hypothetical returns before its holdings existed. Each observation includes price-source labels; cash-only virtual observations use `simulated`. All history/watchlist/order/transaction APIs are user-isolated through the shared demo-user dependency.
 
-## Target module endpoints
+## Remaining teammate integration targets
 
-All paths below include `/api` exactly once. They are requirements, not existing routes.
+Person 2 provides completed routers/components and dependency requests for Person 1 to register. See [CONTRACT.md](CONTRACT.md) for paths and prefixes.
 
-### Person 1: trading and shared data
+### Person 2: news and sentiment
 
-Own stock browsing/search, quote/history access, portfolio/wallet/holdings, market and basic limit orders, transaction history and watchlists. Publish exact request/response contracts in this document during shared-interface setup. The master prompt does not specify all trading URLs or order bodies; this preparation does not invent them.
+- `GET /api/news`
+- `GET /api/news/{ticker}`
+- `GET /api/sentiment/{ticker}`
+- `GET /api/sentiment/{ticker}/history`
 
-The previous contract's unimplemented `/stocks/search`, `/stocks/popular`, `/trade/buy`, `/trade/sell` and `/portfolio/transactions` endpoints are not independently frozen interfaces. Confirm their final definitions with the team before relying on them.
+News fields: `id`, `ticker`, `headline`, `summary`, `source`, `published_at`, `sentiment`, `sentiment_score`, `category`, `is_sample`.
 
-Provide a consistent source of dated stock prices and benchmark observations for Persons 2 and 3; the present sample quote endpoint is not historical-price access.
+VADER compound scores range from -1 to 1; labels are positive/negative/neutral. Person 2 defines thresholds, filters, aggregation windows and empty results. Use tickers from the shared catalogue or coordinate additions; do not silently assume illustrative RELIANCE data exists. Sentiment is classification, not a guaranteed price prediction.
 
-### Person 2: market intelligence
+## Analytics and learning (integrated)
 
-| Method | Path | Purpose |
-| --- | --- | --- |
-| GET | `/api/news` | News feed; define category/ticker/filter/pagination parameters before consumers rely on them |
-| GET | `/api/news/{ticker}` | News associated with one ticker |
-| GET | `/api/sentiment/{ticker}` | Aggregate sentiment for a ticker |
-| GET | `/api/sentiment/{ticker}/history` | Dated sentiment aggregates for comparison with price history |
+- `GET /api/analytics/portfolio`
+- `GET /api/analytics/sectors`
+- `GET /api/analytics/risk`
+- `POST /api/analytics/scenarios`
+- `GET /api/learning/lessons`
+- `GET /api/learning/progress`
+- `POST /api/learning/progress`
+- `GET /api/learning/quizzes`
+- `POST /api/learning/quizzes/submit`
 
-Person 2 publishes aggregate/history response shapes, time windows and filter semantics here with team agreement. Reuse the target News fields; never present sentiment as a trading guarantee.
+### Portfolio, sectors and risk
 
-### Person 3: portfolio analytics
+Analytics reads the same stored holdings, stock metadata and exact remaining cost basis as the trading portfolio; it does not fetch provider quotes or mutate account state. Missing held quotes or mixed wallet/stock currencies return 503 rather than valuing at purchase cost.
 
-| Method | Path | Purpose |
-| --- | --- | --- |
-| GET | `/api/analytics/portfolio` | Portfolio summary and allocation using the actual shared portfolio |
-| GET | `/api/analytics/sectors` | Sector allocation |
-| GET | `/api/analytics/risk` | Risk metrics, data-sufficiency explanations and educational alerts |
-| POST | `/api/analytics/scenarios` | Hypothetical stock/sector/market/correlated-holding shocks |
+`/analytics/portfolio` returns `total_value`, `cash_balance`, `invested_value`, `total_profit_loss`, `profit_loss_percentage`, `diversification_score`, `risk_level`, `asset_allocation`, `holdings`, `data_source` and `data_sources`. In this analytics response, `total_profit_loss` is **unrealised holding P&L**, unlike the trading portfolio's realised-plus-unrealised field. Its percentage divides unrealised P&L by remaining cost basis. Equity weights divide by equity market value; portfolio weights include cash. Monetary analytics outputs are rounded to two decimals.
 
-Person 3 publishes scenario request/response shapes, risk methodology, minimum data requirements and historical alignment rules before consumers rely on them. Scenarios must not mutate the portfolio. Distinguish sample history from actual observations.
+`/analytics/sectors` returns `{total_equities_value,sector_count,data_source,data_sources,sectors}` with market value, cost basis, P&L, equity/portfolio allocation percentages and tickers per sector.
 
-### Person 3: financial learning
+Diversification is an educational concentration heuristic, not a prediction: cash-only scores 0, one stock scores 15; otherwise round `(1 - sum(equity_weight²)) * 100 + min(5 * sector_count, 20)`, clamped to 10–100. Risk is High for one stock or a maximum equity weight of at least 60%; Moderate for a maximum weight of at least 35% or at most two sectors; otherwise Low. Cash-only is labelled `Low (100% Cash)`. Alerts explain stock/sector concentration and educational recommendations.
 
-| Method | Path | Purpose |
-| --- | --- | --- |
-| GET | `/api/learning/lessons` | Lesson catalogue and lesson content |
-| GET | `/api/learning/progress` | Current demo user's persisted learning progress |
-| POST | `/api/learning/progress` | Persist progress for a valid lesson |
-| GET | `/api/learning/quizzes` | Quizzes associated with lessons |
-| POST | `/api/learning/quizzes/submit` | Validate answers, score server-side and persist the attempt/progress |
+`/analytics/risk` returns the score/rating, alerts and `metrics`. Statistical estimates require at least five common UTC dates across current holdings. The final observation per day is used, missing dates are not filled, and sample/simulated history is never combined with provider history in one estimate. Returns are weighted by current equity values, not actual past ownership. Annualised volatility uses sample standard deviation and 252 trading days; maximum drawdown includes the initial baseline; daily 95% VaR is the fifth percentile of signed returns. Correlation requires multiple stocks; undefined coefficients are null. Beta is null because no benchmark is configured. Insufficient/incompatible history returns null statistics and an explanation.
 
-Person 3 defines stable lesson/question IDs and payloads; Person 1 coordinates required shared persistence models. Do not accept client-provided scores as authoritative or reveal quiz answers in a public question payload.
+Sample/simulated estimates are educational examples, **not real-world market risk or observed account returns**. Inspect `metrics.data_source`, `data_sources`, `observations_used` and `methodology_note`.
 
-## Integration handoff
+### Hypothetical scenarios
 
-Supply the router import, prefix/registration convention, component imports, UI routes, dependencies and observed verification for each module. See [CONTRACT.md](CONTRACT.md) for exact ownership and repository path mappings. Only Person 1 registers routers and changes shared navigation during normal module development.
+```json
+{"scenario_type":"single_stock_drop","shock_pct":-10,"target_ticker":"AAPL"}
+```
+
+`scenario_type` accepts `market_drop`, `single_stock_drop`, `sector_drop` or `correlated_drop`; `shock_pct` is a finite percentage from -90 through 90. Single-stock scenarios require a held `target_ticker`; sector/correlated scenarios require a held `target_sector`. Missing/unknown targets return 422. Correlated scenarios apply the same shock to all holdings in the selected sector; they do not infer a statistical correlation model.
+
+Results include baseline/simulated account values, unchanged cash, total impact and per-position changes, with `is_simulation: true` and source `simulated`. No orders, balances or holdings are changed.
+
+### Lessons, progress and quizzes
+
+- `GET /learning/lessons` returns `{total,lessons}` with stable lesson IDs, category, content and key takeaway.
+- `GET /learning/progress` returns completed lesson IDs/count/percentage and saved quiz attempts for the current demo user.
+- `POST /learning/progress` accepts `{"lesson_id":"nse-and-bse","completed":true}` and returns updated progress; `false` undoes completion.
+- `GET /learning/quizzes` accepts optional `lesson_id` and returns questions/options without answer keys.
+- `POST /learning/quizzes/submit` accepts `{"lesson_id":"nse-and-bse","answers":{"q-nse-1":0,"q-nse-2":1}}`. Supply exactly the returned question IDs, each with a strict integer option index. Missing/extra questions or invalid indices return 422 without saving an attempt; unknown lessons return 404.
+- Submission returns score, percentage, pass status and per-question feedback. All answers must be correct to pass; passing automatically completes the lesson. Failed attempts are also saved.
+
+`LearningProgress` and `QuizAttempt` are declared in shared `app.models`; normal application startup creates missing tables in the existing database without resetting trading data. Requests do not create a second database or issue table-creation commands.
