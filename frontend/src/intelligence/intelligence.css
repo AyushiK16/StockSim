@@ -1,0 +1,22 @@
+.intel-page { max-width: 960px; margin: 0 auto; padding: 1rem; }
+.intel-note { font-size: 0.9rem; opacity: 0.75; margin: 0.25rem 0 1rem; }
+.intel-filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+.intel-filters select, .intel-filters input { padding: 0.45rem 0.6rem; border-radius: 6px; border: 1px solid rgba(128, 128, 128, 0.5); background: transparent; color: inherit; }
+.intel-status { padding: 0.75rem 0; }
+.intel-error { color: #dc2626; }
+.intel-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.75rem; }
+.intel-card { border: 1px solid rgba(128, 128, 128, 0.35); border-radius: 10px; padding: 0.9rem 1rem; }
+.intel-card h3 { margin: 0.4rem 0; font-size: 1.05rem; }
+.intel-card p { margin: 0.3rem 0; }
+.intel-card-top { display: flex; justify-content: space-between; align-items: center; }
+.intel-ticker { font-weight: 700; letter-spacing: 0.04em; }
+.intel-meta { font-size: 0.85rem; opacity: 0.7; }
+.intel-badge { display: inline-block; padding: 0.15rem 0.6rem; border-radius: 999px; font-size: 0.8rem; font-weight: 600; color: #fff; text-transform: capitalize; }
+.intel-positive { background: #16a34a; }
+.intel-negative { background: #dc2626; }
+.intel-neutral { background: #6b7280; }
+.intel-positive-text { color: #16a34a; }
+.intel-negative-text { color: #dc2626; }
+.intel-sample { margin-left: 0.5rem; padding: 0.1rem 0.45rem; border: 1px dashed #d97706; border-radius: 4px; font-size: 0.75rem; color: #d97706; }
+.intel-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.75rem; margin-bottom: 1.25rem; }
+.intel-chart { margin-bottom: 1rem; }
