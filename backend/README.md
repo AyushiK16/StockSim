@@ -28,7 +28,7 @@ Implemented APIs cover stock search/quotes/history, explicit demo price advancem
 
 Startup seeds missing sample records and upgrades the known starter schema atomically. Existing balances, prices and financial records are retained. `data/prices.json` is artificial stock history, not account returns; account observations begin with the actual account and are recorded on fills/explicit refreshes. Exact remaining holding cost is stored separately from rounded unit average prices.
 
-Pending limits are evaluated only on placement and explicit `/api/trade/orders/process` calls; no scheduler, partial fills, fees, FX conversion or real broker connection. News/sentiment remains owned by Person 2 and pending integration.
+Pending limits are evaluated only on placement and explicit `/api/trade/orders/process` calls; no scheduler, partial fills, fees, FX conversion or real broker connection. News/sentiment is integrated under `/api/news` and `/api/sentiment/{ticker}`, using bundled sample news and the `vaderSentiment` dependency in `requirements.txt`.
 
 Person 1 owns shared infrastructure and existing stock/trading/portfolio code. Person 2 adds the intelligence router; Person 3 adds analytics/learning routers. Do not create separate FastAPI applications or databases, and do not register routers in `app/main.py` without Person 1's coordination.
 

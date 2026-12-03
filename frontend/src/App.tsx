@@ -5,6 +5,8 @@ import TradePage from "./trading/TradePage";
 import PortfolioPage from "./trading/PortfolioPage";
 import RiskDashboard from "./analytics/RiskDashboard";
 import LearningHub from "./analytics/LearningHub";
+import News from "./intelligence/News";
+import Sentiment from "./intelligence/Sentiment";
 import "./App.css";
 import "./trading/trading.css";
 
@@ -26,6 +28,8 @@ export default function App() {
             <NavLink to="/portfolio">Portfolio</NavLink>
             <NavLink to="/analytics">Analytics</NavLink>
             <NavLink to="/learning">Learning</NavLink>
+            <NavLink to="/news">News</NavLink>
+            <NavLink to="/sentiment">Sentiment</NavLink>
           </nav>
         </div>
       </header>
@@ -42,13 +46,12 @@ export default function App() {
           <Route path="/portfolio" element={<PortfolioPage />} />
           <Route path="/analytics" element={<RiskDashboard />} />
           <Route path="/learning" element={<LearningHub />} />
+          <Route path="/news" element={<News />} />
+          <Route path="/sentiment" element={<Sentiment />} />
           <Route path="*" element={<Navigate to="/dashboard" replace />} />
         </Routes>
       </main>
       <footer className="app-footer">
-        <p>
-          Market intelligence — awaiting module integration.
-        </p>
         <p>
           Trading practice only. Price labels identify sample, simulated,
           historical or provider data; no investment advice.

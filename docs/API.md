@@ -2,7 +2,7 @@
 
 ## Status and conventions
 
-Person 1's trading endpoints and Person 3's analytics/learning endpoints below are integrated. Person 2's intelligence endpoints remain integration targets.
+Trading, intelligence and analytics/learning endpoints below are integrated into the shared application.
 
 Base URL: `http://localhost:8000/api`. Runtime schema and request forms: `http://localhost:8000/docs`.
 
@@ -120,11 +120,7 @@ Transaction fields preserve the master contract:
 
 Account history is recorded on successful fills and explicit refresh/process actions, plus one initial observation when prices permit. It begins with the actual account, not hypothetical returns before its holdings existed. Each observation includes price-source labels; cash-only virtual observations use `simulated`. All history/watchlist/order/transaction APIs are user-isolated through the shared demo-user dependency.
 
-## Remaining teammate integration targets
-
-Person 2 provides completed routers/components and dependency requests for Person 1 to register. See [CONTRACT.md](CONTRACT.md) for paths and prefixes.
-
-### Person 2: news and sentiment
+## News and sentiment (integrated)
 
 - `GET /api/news`
 - `GET /api/news/{ticker}`
@@ -133,7 +129,9 @@ Person 2 provides completed routers/components and dependency requests for Perso
 
 News fields: `id`, `ticker`, `headline`, `summary`, `source`, `published_at`, `sentiment`, `sentiment_score`, `category`, `is_sample`.
 
-VADER compound scores range from -1 to 1; labels are positive/negative/neutral. Person 2 defines thresholds, filters, aggregation windows and empty results. Use tickers from the shared catalogue or coordinate additions; do not silently assume illustrative RELIANCE data exists. Sentiment is classification, not a guaranteed price prediction.
+News is bundled sample data from `data/news.json`, scored with VADER and deduplicated by ticker/normalised headline. `/news` accepts `ticker`, `category`, `sentiment`, `search`, `limit` (1–100) and `offset`; results are newest first. Tickers are trimmed/uppercased, category/search matching ignores case, and tickers without news return 404.
+
+VADER compound scores range from -1 to 1: scores at least 0.05 are positive, at most -0.05 negative, otherwise neutral. Summaries average article scores; history averages scores per news date. Sentiment is classification, not a price prediction. The frontend independently loads shared stock history for the chart and displays its actual source labels; unavailable prices leave a sentiment-only chart. News needs no external API key or database migration.
 
 ## Analytics and learning (integrated)
 
